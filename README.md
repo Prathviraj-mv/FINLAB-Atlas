@@ -1,6 +1,6 @@
-# FinLab Atlas
+# FINLAB Atlas
 
-Explore a 3D assembly in the browser, follow a sky-blue balloon in a camera feed, or compare survey checkpoints against georeferenced imagery. FinLab Atlas brings the Fin Lab dashboard, a standalone OpenCV desktop tracker, and two mapping tools into one repository.
+Explore a 3D assembly in the browser, follow a sky-blue balloon in a camera feed, or compare survey checkpoints against georeferenced imagery. FINLAB Atlas brings the Fin Lab dashboard, a standalone OpenCV desktop tracker, and two mapping tools into one repository.
 
 [Dashboard](tracking/app/) · [Desktop tracker](tracking/X%20Balloon_tracking/) · [Mapping tools](drone%20mapping/) · [Detailed report](report/documentation/Fin_Lab_Detailed_Project_Report.pdf) · [Combined report](report/combine/combines.pdf)
 
@@ -13,8 +13,8 @@ Explore a 3D assembly in the browser, follow a sky-blue balloon in a camera feed
 Clone the repository and open the local HTML file in a WebGL-capable browser. The model is bundled with the page, so you can orbit and zoom without installing Python or connecting hardware.
 
 ```powershell
-git clone https://github.com/Prathviraj-mv/FinLab-Atlas.git
-cd FinLab-Atlas
+git clone https://github.com/Prathviraj-mv/FINLAB-Atlas.git
+cd FINLAB-Atlas
 Start-Process .\tracking\app\index.html
 ```
 
