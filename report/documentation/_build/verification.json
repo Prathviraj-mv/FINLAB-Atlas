@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-05",
+  "python_syntax": [
+    "bridge/read_mpu_com7.py",
+    "bridge/balloon_preview.py",
+    "X Balloon_tracking/config.py",
+    "X Balloon_tracking/balloon_detector.py",
+    "X Balloon_tracking/balloon_tracker.py",
+    "X Balloon_tracking/camera.py",
+    "X Balloon_tracking/offset_calculator.py",
+    "X Balloon_tracking/main_window.py",
+    "X Balloon_tracking/main.py",
+    "run_fin_lab.py"
+  ],
+  "javascript_syntax": [
+    "app/app.js",
+    "app/scene.js",
+    "app/balloon-view.js",
+    "app/telemetry.js",
+    "app/cad-model.js"
+  ],
+  "hardware_accessed": false,
+  "python_count": 10,
+  "javascript_count": 5
+}

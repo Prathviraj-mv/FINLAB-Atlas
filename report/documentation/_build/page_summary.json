@@ -1,0 +1,566 @@
+[
+  {
+    "page": 1,
+    "chars": 745,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 1  / Fin Lab  / Complete project report   / Four-fin assembly, Arduino control, live orientation and balloon tracking  /   / Current assembly display and",
+    "end": "Source identifiers connect the explanation to the file register and complete  / readable listings.  /   / "
+  },
+  {
+    "page": 2,
+    "chars": 3712,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 2  / Contents  / 1. Project status and scope ......................................................................................................",
+    "end": ".............................................................................................. 45  /  "
+  },
+  {
+    "page": 3,
+    "chars": 2674,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 3  / 1. Project status and scope  / Fin Lab now has the main software pieces needed to inspect a four-fin assembly, identify servo  / wiring on a ben",
+    "end": "6 display  / A separate analysis application; it does  / not send servo commands in the reviewed  / code. "
+  },
+  {
+    "page": 4,
+    "chars": 401,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 4  /   / The most complete way to read the project is as a bench development platform with  / implemented control paths. Treating it as a validated a",
+    "end": "line. No live sensor was connected for this capture; the  / interface correctly shows \u201cNo IMU feed.\u201d  / "
+  },
+  {
+    "page": 5,
+    "chars": 1564,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 5  / 2. How the system fits together  / The browser is the operator interface. It loads the assembly, renders its pose, exposes bench  / controls and",
+    "end": "from the current source files. Arrows show information paths, not  / measured timing or performance.  / "
+  },
+  {
+    "page": 6,
+    "chars": 793,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 6  / Three browser tabs and two firmware modes  / The browser has Live orientation, Bench fin test and Track Balloon tabs. The Arduino has only  / LI",
+    "end": "E directs the operator to use the local server for physical bench testing  / and live data. [S01\u2013S03] "
+  },
+  {
+    "page": 7,
+    "chars": 2431,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 7  / 3. Files, entry points and dependencies  / The root launcher, run_fin_lab.py, resolves the bridge path from its own location and runs it with ",
+    "end": "verification checks are listed separately and should not be  / confused with a maintained test suite. "
+  },
+  {
+    "page": 8,
+    "chars": 1499,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 8  / 4. Assembly model and mechanical record  / The CAD source is cad/ACtIVE FIN.step, a 77,516,624-byte STEP exchange file. Its header  / records a ",
+    "end": "mesh in the bench interface. The image documents the  / visualization, not a dimensional inspection.  / "
+  },
+  {
+    "page": 9,
+    "chars": 1243,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 9  / What the model can and cannot establish  / The model starts nose-up. Front, Side and Reset buttons set standard camera orientations; drag or  / ",
+    "end": "try and measured blade travel.  / They are proposed follow-up records, not completed project outputs. "
+  },
+  {
+    "page": 10,
+    "chars": 1106,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 10  / 5. Hardware connections and channel identity  / The current sketch configures four Servo outputs on digital pins 3, 9, 5 and 6, in that order",
+    "end": " / for the visual preview. They do not rewrite pitchMix, rollMix or the pin array in the Arduino. If  / "
+  },
+  {
+    "page": 11,
+    "chars": 908,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 11  / the physical wiring differs from the firmware assumptions, correct the wiring or firmware  / configuration after identification. [S03, S09]  / ",
+    "end": "o  / is stalled, disconnected or mechanically reversed. Physical observation remains necessary. [S09] "
+  },
+  {
+    "page": 12,
+    "chars": 1852,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 12  / 6. Coordinate frames, tilt and naming  / The project records the mounted MPU frame as +X toward vehicle-left, +Y down the body and  / +Z forwar",
+    "end": " reading are  / therefore not guaranteed to represent exactly the same reference capture. [S03, S09]  / "
+  },
+  {
+    "page": 13,
+    "chars": 1953,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 13  / 7. Arduino startup and MPU6050 acquisition  / At startup the sketch begins serial communication at 115200 baud, attaches the four servos and ",
+    "end": "he assumed reference or bias,  / so a repeatable startup position is part of the operating procedure. "
+  },
+  {
+    "page": 14,
+    "chars": 2004,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 14  / 8. Firmware orientation filter and timing  / The main loop processes incoming commands first and then waits until at least 10,000 \u03bcs have  / el",
+    "end": " A smooth screen animation should not be  / read as proof of a particular control-loop response time. "
+  },
+  {
+    "page": 15,
+    "chars": 1577,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 15  / 9. Fin control, modes and actual output behavior  / LIVE is the firmware's startup mode. When vision is inactive, the mixer uses pitch \u2212  / pit",
+    "end": " correct before relying on a symmetric response; no firmware edit was  / made for this report. [S09]  / "
+  },
+  {
+    "page": 16,
+    "chars": 1482,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 16  /   / Figure 7. Nominal continuous mixing and saturation before the sketch's integer conversion. The asymmetry  / described above is not plotted ",
+    "end": "fer from the earlier balloon_fins  / sketch, which has a two-second host-command timeout. [S09, S19]  / "
+  },
+  {
+    "page": 17,
+    "chars": 2200,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 17  / 10. Vision selection, loss of target and stale input  / A valid VISION pitch roll command stores both errors, marks visionActive true and rec",
+    "end": "re limits of the present scope,  / not claims that they are required in one particular future design. "
+  },
+  {
+    "page": 18,
+    "chars": 2517,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 18  / 11. Local bridge, serial ownership and event delivery  / bridge/read_mpu_com7.py combines a ThreadingHTTPServer with a background serial read",
+    "end": "eatable evidence, deliberate data recording  / still needs to be added or performed separately. [S07] "
+  },
+  {
+    "page": 19,
+    "chars": 1770,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 19  / 12. HTTP endpoints and command protocol  / The protocol is text over serial with newline terminators. Browser requests use JSON over local  / H",
+    "end": "trol.  / {\"action\":\"mode\",\"mo / de\":\"live\"}  / MODE LIVE MODE LIVE; center and resume  / automatic control. "
+  },
+  {
+    "page": 20,
+    "chars": 1533,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 20  / Action and example  / JSON  / Serial text Expected response or behavior  / {\"action\":\"set\",\"chann / el\":1,\"angle\":96}  / SET 1 96 SET CH1 96; BENCH r",
+    "end": "e flag. Stronger line-level validation is a sensible follow-up for a hardened  / protocol. [S09, S19] "
+  },
+  {
+    "page": 21,
+    "chars": 1779,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 21  / 13. Browser bench workflow and saved calibration  / The bench workflow starts with unknown pin assignments. The operator stands the assembly ",
+    "end": "licate  / channel ownership and invalid saved values. Storage errors are caught, with a message that  / "
+  },
+  {
+    "page": 22,
+    "chars": 945,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 22  / changes will last only for the current session. These values belong to that browser profile and  / origin; another browser or localhost addre",
+    "end": "e and board for  / actual command execution and on the operator for actual motion confirmation. [S03] "
+  },
+  {
+    "page": 23,
+    "chars": 2665,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 23  / 14. Live telemetry and the 3D pose  / The telemetry helper recognizes signed decimal and scientific-notation values in the Acc[g]  / fields. It",
+    "end": "at a compatible  / response path exists, not that a physical correction was achieved. [S03, S07, S09] "
+  },
+  {
+    "page": 24,
+    "chars": 1569,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 24  / 15. Browser camera acquisition and color detection  / Start camera asks for video with an ideal 1280\u00d7720 resolution and no audio. An explicit",
+    "end": "e  / objects can pull the centroid between them, and a blue background can dominate the result. [S05] "
+  },
+  {
+    "page": 25,
+    "chars": 678,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 25  /   / Figure 9. Actual browser detector and overlay processing a generated sky -blue test frame. The balloon image  / is synthetic; no physical c",
+    "end": "sky backgrounds, changing exposure or multiple  / blue objects is not measured in the project files.  / "
+  },
+  {
+    "page": 26,
+    "chars": 2019,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 26  / 16. Image offsets, camera angles and the demonstration  / For the browser's analysis frame, dx = target_x \u2212 width/2 and dy_up = height/2 \u2212 ta",
+    "end": "uld  / give +21.0\u00b0. Treat the demo as an illustration rather than a numerical acceptance test. [S05]  / "
+  },
+  {
+    "page": 27,
+    "chars": 595,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 27  /   / Figure 11. The built-in simulated angle dialog. Its fixed example values use yaw terminology, while the live  / tracking pane labels the ho",
+    "end": "ey cannot by  / themselves establish vehicle orientation, target distance or a fused guidance state.  / "
+  },
+  {
+    "page": 28,
+    "chars": 2387,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 28  / 17. Desktop balloon detector  / The desktop application starts from main.py, creates a QApplication, applies the Fusion style and  / opens Main",
+    "end": "amera resolution. Lighting, exposure and frame dimensions all  / affect what these thresholds accept. "
+  },
+  {
+    "page": 29,
+    "chars": 2454,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 29  / 18. Desktop tracking, velocity and target loss  / BalloonTracker maintains a smoothed center and radius, loss count, previous grayscale frame",
+    "end": "e behaviors should be  / considered when interpreting a reset or reacquisition experiment. [S12, S16] "
+  },
+  {
+    "page": 30,
+    "chars": 2382,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 30  / 19. Desktop camera, interface and optional JPEG analysis  / CameraWorker runs capture in a QThread and uses DirectShow first on Windows, fall",
+    "end": "point, so these controls should not be mistaken for  / limits on its local JavaScript detector. [S08] "
+  },
+  {
+    "page": 31,
+    "chars": 2128,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 31  / 20. The two additional Arduino sketches  / The X Balloon_tracking/ardunio code directory contains balloon_fins and servo_90_test. Their  / name",
+    "end": "uns incompatible  / firmware, so an attractive screen is not proof of software-version compatibility. "
+  },
+  {
+    "page": 32,
+    "chars": 2534,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 32  / 21. Operating procedures for the current project  / These procedures describe how to use the implemented bench workflows. They also state the",
+    "end": "e. A numeric  / software bound does not prove that the physical linkage can use that entire interval. "
+  },
+  {
+    "page": 33,
+    "chars": 1681,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 33  / 2. Set each preview neutral and reversal to match how the visible model should respond.  / Record any actual mechanical offset separately.  / 3",
+    "end": "request neutral after the 500 ms threshold. This remains a proposed physical  / check until observed. "
+  },
+  {
+    "page": 34,
+    "chars": 1456,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 34  / 22. Parameter reference  / The following values are transcribed from the current source snapshot. They are configuration  / facts, not tuned pe",
+    "end": "elative to start; 500 ms waits  / Browser camera Analysis width / horizontal FOV At most 320 px / 70\u00b0 "
+  },
+  {
+    "page": 35,
+    "chars": 1036,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 35  / Subsystem Parameter Current value  / Browser camera VISION update interval At least 100 ms between sends  / Browser camera Camera startup timeo",
+    "end": "nstruct  / gravity. The source register is the authority for these implementation details. [S03, S09] "
+  },
+  {
+    "page": 36,
+    "chars": 2428,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 36  / 23. Verification completed for this report  / The documentation pass reviewed the local files and rendered the actual browser interface in  / h",
+    "end": " housekeeping files are  / represented in the inventory rather than printed as pages of machine data. "
+  },
+  {
+    "page": 37,
+    "chars": 2706,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 37  / 24. Known gaps and work that remains  / The first remaining task is physical identity and direction verification. The browser map and  / firmwa",
+    "end": "tate rather  / than an experiment log  / Timestamped capture format and  / repeatable experiment records. "
+  },
+  {
+    "page": 38,
+    "chars": 635,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 38  / Open item Why it matters Evidence that would close it  / Control validation No response or stability results are  / stored  / A defined bench tes",
+    "end": "cumented dependency setup. None should be represented as completed until it exists in the  / project. "
+  },
+  {
+    "page": 39,
+    "chars": 1917,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 39  / 25. Troubleshooting reference  / Observed symptom Likely checks from the current design  / Page opens but shows No IMU  / feed  / If opened from di",
+    "end": "l serial  / delivery.  / Camera stop changes fin  / response  / VISION OFF restores the MPU source in LIVE. "
+  },
+  {
+    "page": 40,
+    "chars": 568,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 40  / Observed symptom Likely checks from the current design  / Desktop camera 1 fails Choose the intended available index; the code does not silen",
+    "end": "t message, active mode, uploaded sketch and last  / complete telemetry line when reporting a problem. "
+  },
+  {
+    "page": 41,
+    "chars": 1941,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 41  / 26. Suggested experiment record and handover notes  / A short record for each experiment would make the next project report substantially str",
+    "end": "s status statements remain bounded by file review, syntax  / checks and the labelled visual captures. "
+  },
+  {
+    "page": 42,
+    "chars": 1685,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 42  / Source register and review evidence  / Each source identifier names a local file in the reviewed project folder. References in the main  / text",
+    "end": "rrent firmware and control behavior.  / 10,311 bytes; 300 lines; SHA-256 prefix 5398fa953aec9e75f03d. "
+  },
+  {
+    "page": 43,
+    "chars": 1493,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 43  / S10  X Balloon_tracking/config.py  / Desktop configuration defaults.  / 695 bytes; 26 lines; SHA-256 prefix 8c4c9a939c8192e93b86.  / S11  X Ballo",
+    "end": "ino  / Alternative four-angle firmware.  / 4,214 bytes; 114 lines; SHA-256 prefix b7df8a8dc5f6439c669d. "
+  },
+  {
+    "page": 44,
+    "chars": 1148,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 44  / S20  X Balloon_tracking/ardunio code/servo_90_test/servo_90_test.ino  / Fixed 90-degree servo test.  / 515 bytes; 19 lines; SHA-256 prefix e4e9",
+    "end": "IDE files and the report -generation scripts. Arduino compilation  / and hardware tests were not run. "
+  },
+  {
+    "page": 45,
+    "chars": 3586,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 45  / Readable source appendix  / The following listings preserve the readable project files as reviewed. Line-number prefixes are  / editorial aids ",
+    "end": "ning. The same MPU lines appear in the terminal and stream directly to Fin Lab without a log file.  "
+  },
+  {
+    "page": 46,
+    "chars": 3651,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 46  /     \u203a  Stop the reader with Ctrl+C.  / 0027    / 0028  The small COM7 box shows the latest complete MPU line. Its numbers retain their printed ",
+    "end": "\"group\" aria-label=\"Viewer controls\">  / 0024            <span class=\"viewport-label\">Assembly</span> "
+  },
+  {
+    "page": 47,
+    "chars": 4126,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 47  / 0025            <button type=\"button\" id=\"view-front\">Front</button>  / 0026            <button type=\"button\" id=\"view-side\">Side</button>  / 0",
+    "end": "080            <div class=\"serial-box\"><header><strong id=\"serial-label\">COM7</strong><span>Direct  "
+  },
+  {
+    "page": 48,
+    "chars": 4031,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 48  /     \u203a  serial</span></header><pre id=\"serial-line\" aria-labelledby=\"serial-label\">Waiting for live   /     \u203a  data.</pre></div>  / 0081        ",
+    "end": "perator (+Z). Fin indices follow scene.js.  / 0008  const finNames = [\"Left\",\"Front\",\"Right\",\"Back\"]; "
+  },
+  {
+    "page": 49,
+    "chars": 2838,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 49  / 0009  const pinName = channel => \"D\" + pins[channel];  / 0010  const clamp = (value,min,max) => Math.max(min,Math.min(max,value));  / 0011  con",
+    "end": "Attribute(\"aria-pressed\") !== \"true\";  / 0067    button.setAttribute(\"aria-pressed\",String(visible)); "
+  },
+  {
+    "page": 50,
+    "chars": 2932,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 50  / 0068    scene?.setEdges(visible);  / 0069  };  / 0070  for (const view of [\"front\",\"side\",\"reset\"]) {  / 0071    $(\"view-\" + view).onclick = () =",
+    "end": "tput || replacement !== null) return;  / 0124    if (observing) { recordObservation(index); return; } "
+  },
+  {
+    "page": 51,
+    "chars": 3750,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 51  / 0125    const channel = fins[index].channel;  / 0126    if (channel !== null) { choosePin(channel); return; }  / 0127    if (inBench && benchEn",
+    "end": "ra();  / 0181    if (!inBench) {  / 0182      if (benchEnabled || switchingOutput) switchOutput(false); "
+  },
+  {
+    "page": 52,
+    "chars": 2710,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 52  / 0183      else resetCommands();  / 0184    }  / 0185    renderBench();  / 0186    scheduleRender();  / 0187  }  / 0188  $(\"live-mode\").onclick = () =",
+    "end": "eout);  / 0242      cameraOpening = false;  / 0243      $(\"camera-toggle\").textContent = \"Stop camera\"; "
+  },
+  {
+    "page": 53,
+    "chars": 3131,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 53  / 0244      $(\"camera-status\").hidden = true;  / 0245      if (globalThis.FinLabBalloon) globalThis.FinLabBalloon.start(preview);  / 0246      el",
+    "end": "297    renderBench();  / 0298    scheduleRender();  / 0299    if (!benchEnabled) return;  / 0300    try { "
+  },
+  {
+    "page": 54,
+    "chars": 3034,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 54  / 0301      const reply = await sendServo({action:\"set\",channel:channel+1,angle}, current);  / 0302      if (reply && current() && !jogging) $(",
+    "end": "55    renderBench();  / 0356  };  / 0357  $(\"center\").onclick = async () => {  / 0358    resetCommands(); "
+  },
+  {
+    "page": 55,
+    "chars": 2899,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 55  / 0359    const epoch = generation;  / 0360    renderBench();  / 0361    scheduleRender();  / 0362    if (benchEnabled) {  / 0363      try {  / 0364   ",
+    "end": "      const channel = fin.channel ?? (!benchEnabled && i === selectedFin ? selectedChannel : null); "
+  },
+  {
+    "page": 56,
+    "chars": 2924,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 56  / 0416      return channel === null ? 0 : (commands[channel] - fin.neutral) * (fin.reverse ? -1 : 1);  / 0417    });  / 0418  }  / 0419  function s",
+    "end": "  / 0474    source.onopen = () => showLiveState(\"Waiting for IMU\",\"Waiting for MPU6050 data.\",false); "
+  },
+  {
+    "page": 57,
+    "chars": 2915,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 57  / 0475    source.addEventListener(\"waiting\",event => {  / 0476      const data = JSON.parse(event.data);  / 0477      $(\"serial-label\").textConte",
+    "end": "? v.map(x => x / length) : v.map(() => 0);  / 0012  };  / 0013  const mul = (a, b) => I.map((_, i) => { "
+  },
+  {
+    "page": 58,
+    "chars": 3002,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 58  / 0014    const r = i % 4, c = i - r;  / 0015    return a[r]*b[c] + a[r+4]*b[c+1] + a[r+8]*b[c+2] + a[r+12]*b[c+3];  / 0016  });  / 0017  const tra",
+    "end": "].filter(edge => !edge.shared || edge.visible).flatMap(edge  /     \u203a   => edge.vertices));  / 0074    } "
+  },
+  {
+    "page": 59,
+    "chars": 2588,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 59  / 0075  }  / 0076    / 0077  function lathe(profile, sides = 64) {  / 0078    const mesh = new Mesh();  / 0079    for (let row = 1; row < profile.len",
+    "end": " / 0135      void main() {  / 0136        if (mode == 1.0) { gl_FragColor = vec4(color, 1.0); return; } "
+  },
+  {
+    "page": 60,
+    "chars": 3241,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 60  / 0137        vec3 N = normalize(n);  / 0138        vec3 key = normalize(vec3(0.25, 0.85, 0.55));  / 0139        vec3 fill = normalize(vec3(-0.45",
+    "end": "deAt(0));  / 0195      const packed = new DataView(bytes.buffer);  / 0196      const mesh = new Mesh(); "
+  },
+  {
+    "page": 61,
+    "chars": 3487,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 61  / 0197      mesh.vertices = Array.from({length:bytes.length/2},(_,i) =>  / 0198        packed.getInt16(i*2,true) / (i%6 < 3 ? 4096 : 32767));  / ",
+    "end": "lue));  / 0252    / 0253    function draw(picking = false) {  / 0254      if (gl.isContextLost()) return; "
+  },
+  {
+    "page": 62,
+    "chars": 3432,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 62  / 0255      const scale = Math.min(window.devicePixelRatio || 1,2);  / 0256      const width = Math.max(1,Math.round(canvas.clientWidth*scale))",
+    "end": "2        drawOn(root,swing);  / 0313        drawOn(blade,swing,true);  / 0314        drawOn(rib,swing); "
+  },
+  {
+    "page": 63,
+    "chars": 2968,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 63  / 0315      }  / 0316      gl.disable(gl.POLYGON_OFFSET_FILL);  / 0317      if (edges.length) {  / 0318        gl.uniform1f(u.mode,1);  / 0319       ",
+    "end": "375      const directions = {ArrowLeft:[18,0],ArrowRight:[-18,0],ArrowUp:[0,18],ArrowDown:[0,-18]}; "
+  },
+  {
+    "page": 64,
+    "chars": 2669,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 64  / 0376      if (directions[event.key]) orbit(...directions[event.key]);  / 0377      else if ([\"+\",\"=\",\"-\"].includes(event.key)) changeZoom(eve",
+    "end": "ontext(\"2d\");  / 0031    const {width,height} = canvas;  / 0032    const x = width / 2, y = height / 2; "
+  },
+  {
+    "page": 65,
+    "chars": 2522,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 65  / 0033    ctx.clearRect(0,0,width,height);  / 0034    ctx.lineWidth = 1.5;  / 0035    if (drawGrid) {  / 0036      ctx.strokeStyle = \"#606060\";  / 00",
+    "end": "-14.0,yaw:-21.8},  / 0093    {dx:-72,dy:45,pitch:-7.1,yaw:-11.3},  / 0094    {dx:0,dy:0,pitch:0,yaw:0}, "
+  },
+  {
+    "page": 66,
+    "chars": 3289,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 66  / 0095    {dx:72,dy:-45,pitch:7.1,yaw:11.3},  / 0096    {dx:144,dy:-90,pitch:14.0,yaw:21.8}  / 0097  ];  / 0098  const demoPosition = document.getE",
+    "end": " + Math.round(dx) + \" px) \u00b7 Pitch \" +   /     \u203a  formatDeg(pitchDeg) + \" (\" + Math.round(dy) + \" px)\" "
+  },
+  {
+    "page": 67,
+    "chars": 2320,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 67  / 0152            : \"No sky-blue pixels found\";  / 0153          const now = performance.now();  / 0154          if (now - session.lastVision >= ",
+    "end": "isFinite(Number(pitch)) ? {roll,pitch} : null;  / 0040  }  / 0041    / 0042  function readMpuLine(line) { "
+  },
+  {
+    "page": 68,
+    "chars": 2285,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 68  / 0043    const accel = line.match(accelFields);  / 0044    if (!accel) return null;  / 0045    const acceleration = accel.slice(1).map(Number); ",
+    "end": "    if not fragment:  / 0042              continue  / 0043          complete = fragment.endswith(b\"\\n\") "
+  },
+  {
+    "page": 69,
+    "chars": 2711,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 69  / 0044    / 0045          if len(pending) + len(fragment) > MAX_LINE_BYTES:  / 0046              pending.clear()  / 0047              discard = Tru",
+    "end": "s not open\")  / 0104              self.expected_reply = expected  / 0105              self.reply = None "
+  },
+  {
+    "page": 70,
+    "chars": 3237,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 70  / 0106              try:  / 0107                  port.write(f\"{command}\\n\".encode(\"ascii\"))  / 0108                  self.serial_lock.wait_for( ",
+    "end": "              if path == \"/imu\":  / 0166                  self.stream()  / 0167                  return "
+  },
+  {
+    "page": 71,
+    "chars": 3396,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 71  / 0168              if path == \"/\" + SKETCH.relative_to(PROJECT).as_posix():  / 0169                  file, content_type = SKETCH, \"application",
+    "end": " command  / 0226                  else:  / 0227                      reply = feed.send_command(command) "
+  },
+  {
+    "page": 72,
+    "chars": 3252,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 72  / 0228              except (ValueError, TypeError, json.JSONDecodeError) as error:  / 0229                  self.reply_json(400, {\"ok\": False, ",
+    "end": " request.get(\"angle\")  / 0289          if not isinstance(channel, int) or channel not in range(1, 5): "
+  },
+  {
+    "page": 73,
+    "chars": 2927,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 73  / 0290              raise ValueError(\"Channel must be 1 through 4\")  / 0291          if not isinstance(angle, int) or angle not in range(60, 12",
+    "end": "r = Thread(target=forward_serial, args=(feed, stop), daemon=True)  / 0351              reader.start() "
+  },
+  {
+    "page": 74,
+    "chars": 2642,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 74  / 0352              print(f\"Fin Lab is running. Open http://{UI_ADDRESS}:{UI_PORT}/\", file=sys.stderr)  / 0353              try:  / 0354         ",
+    "end": "n unused tracking tab and retry\")  / 0042                  detector = BalloonDetector(DEFAULT_CONFIG) "
+  },
+  {
+    "page": 75,
+    "chars": 2808,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 75  / 0043                  tracker = BalloonTracker(DEFAULT_CONFIG)  / 0044              self.sessions[session] = (now, detector, tracker)  / 0045  ",
+    "end": "l(const Measurement &m);  / 0042  float accelPitch(const Measurement &m);  / 0043  void readCommands(); "
+  },
+  {
+    "page": 76,
+    "chars": 2766,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 76  / 0044  void processCommand(char *command);  / 0045  void printTelemetry(const Measurement &m);  / 0046    / 0047  bool writeReg(uint8_t reg, uint8",
+    "end": "(const Measurement &m) {  / 0105    return atan2(m.az, sqrt(m.ax * m.ax + m.ay * m.ay)) * RAD_TO_DEG; "
+  },
+  {
+    "page": 77,
+    "chars": 2742,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 77  / 0106  }  / 0107  void printTelemetry(const Measurement &m) {  / 0108    Serial.print(F(\"Acc[g] X:\")); Serial.print(m.ax, 2);  / 0109    Serial.pr",
+    "end": "ive = false;  / 0165      centerFins();  / 0166      Serial.println(F(\"MODE LIVE\"));  / 0167      return; "
+  },
+  {
+    "page": 78,
+    "chars": 2436,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 78  / 0168    }  / 0169    if (strcmp(command, \"CENTER\") == 0) {  / 0170      centerFins();  / 0171      visionActive = false;  / 0172      Serial.printl",
+    "end": "     !writeReg(0x1A, 3))  / 0229      haltCentered(F(\"MPU not detected. Check wiring and restart.\")); "
+  },
+  {
+    "page": 79,
+    "chars": 2797,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 79  / 0230    Serial.println(F(\"Calibration: hold the vehicle still in its desired position.\"));  / 0231    delay(1000);  / 0232    float ax = 0, ay ",
+    "end": "tPrint >= 250) {  / 0288      lastPrint = millis();  / 0289      printTelemetry(m);  / 0290    }  / 0291  } "
+  },
+  {
+    "page": 80,
+    "chars": 1561,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 80  / 0292    / 0293    / 0294    / 0295    / 0296    / 0297    / 0298    / 0299    / 0300    / S10  X Balloon_tracking/config.py  / Desktop configuration defaults. ",
+    "end": "loat]  / 0014      radius: float  / 0015      area: float  / 0016      circularity: float  / 0017    / 0018   "
+  },
+  {
+    "page": 81,
+    "chars": 2956,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 81  / 0019  class BalloonDetector:  / 0020      def __init__(self, config: AppConfig) -> None:  / 0021          self.config = config  / 0022          s",
+    "end": "predicted_path: tuple[tuple[float, float], ...] = ()  / 0022      motion_source: str = \"NONE\"  / 0023   "
+  },
+  {
+    "page": 82,
+    "chars": 3674,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 82  / 0024    / 0025  class BalloonTracker:  / 0026      \"\"\"EMA smoothing only updates from real detections; lost frames never become false detection",
+    "end": "_raw_center)) / dt  / 0082          if motion is not None and float(np.linalg.norm(motion)) < 1800.0: "
+  },
+  {
+    "page": 83,
+    "chars": 3130,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 83  / 0083              self._velocity = .32 * motion.astype(np.float32) + .68 * self._velocity  / 0084          if self._smoothed_center is None: ",
+    "end": "onDetector(self.config), BalloonTracker(self.config)  / 0040          last_time = time.perf_counter() "
+  },
+  {
+    "page": 84,
+    "chars": 3882,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 84  / 0041          fps = 0.0  / 0042          self.status_changed.emit(f\"Camera {self.config.camera_index} active\")  / 0043          try:  / 0044     ",
+    "end": "or:#181b1d; border:1px solid  /     \u203a   #c8ccce; border-radius:8px; padding:14px; text-align:center } "
+  },
+  {
+    "page": 85,
+    "chars": 5111,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 85  / 0032  .side-panel { min-width:0 }  / 0033  .panel { padding:15px }  / 0034  .panel-title { display:flex; gap:12px; align-items:start; justify-c",
+    "end": "px 1fr; align-items:center; gap:9px;   /     \u203a  margin-top:12px; color:var(--muted); font-size:13px } "
+  },
+  {
+    "page": 86,
+    "chars": 3659,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 86  / 0078  .fin-setup input[type=number] { width:72px; min-height:34px; border:1px solid var(--line);   /     \u203a  border-radius:6px; background:var",
+    "end": "f; border-color:#fff }  / 0134  .readings { gap:0; border:1px solid var(--line); background:#171717 } "
+  },
+  {
+    "page": 87,
+    "chars": 3977,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 87  / 0135  .readings>div { padding:9px 8px; min-width:0 }  / 0136  .readings>div+div { border-left:1px solid var(--line) }  / 0137  .readings span {",
+    "end": "; flex:1; padding-inline:4px }  / 0185    .viewport-label { width:100%; padding-bottom:3px }  / 0186  } "
+  },
+  {
+    "page": 88,
+    "chars": 2403,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 88  / S15  X Balloon_tracking/offset_calculator.py  / Desktop pinhole angle calculations.  / 0001  from __future__ import annotations  / 0002    / 0003  ",
+    "end": "th_camera_index  / 0012  from offset_calculator import OffsetCalculator, OffsetResult  / 0013    / 0014   "
+  },
+  {
+    "page": 89,
+    "chars": 3514,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 89  / 0015  class OffsetPanel(QWidget):  / 0016      def __init__(self) -> None:  / 0017          super().__init__()  / 0018          self.setMinimumWi",
+    "end": "ex); controls.addWidget(self.camera_index)  / 0072          controls.addWidget(QLabel(\"Resolution:\")) "
+  },
+  {
+    "page": 90,
+    "chars": 4153,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 90  / 0073          self.resolution = QComboBox(); self.resolution.addItems([\"1280 \u00d7 720\", \"1920 \u00d7 1080\", \"640 \u00d7   /     \u203a  480\"]); controls.addWid",
+    "end": ", 255, 255), 3, cv2.LINE_AA)  / 0126              cv2.circle(annotated, (x, y), 4, (0, 255, 255), -1) "
+  },
+  {
+    "page": 91,
+    "chars": 2994,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 91  / 0127              cv2.line(annotated, (cx, cy), (x, y), (0, 210, 255), 2)  / 0128              if len(tracking.predicted_path) >= 2:  / 0129   ",
+    "end": "Balloon_tracking/requirements.txt  / Recorded desktop package requirements.  / 0001  opencv-python>=4.9 "
+  },
+  {
+    "page": 92,
+    "chars": 2525,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 92  / 0002  numpy>=1.26  / 0003  PySide6>=6.8  / S19  X Balloon_tracking/ardunio code/balloon_fins/balloon_fins.ino  / Alternative four-angle firmware.",
+    "end": " / 0054      Serial.println(F(\"ERR: use C,angle1,angle2,angle3,angle4 (0-180)\"));  / 0055    }  / 0056  } "
+  },
+  {
+    "page": 93,
+    "chars": 2728,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 93  / 0057    / 0058  void setup() {  / 0059    Serial.begin(115200);  / 0060    Wire.begin();  / 0061    for (byte i = 0; i < 4; ++i) {  / 0062      fins[",
+    "end": "else {  / 0111        Serial.println(F(\"ERR: MPU6050 read failed\"));  / 0112      }  / 0113    }  / 0114  } "
+  },
+  {
+    "page": 94,
+    "chars": 1437,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 94  / S20  X Balloon_tracking/ardunio code/servo_90_test/servo_90_test.ino  / Fixed 90-degree servo test.  / 0001  #include <Servo.h>  / 0002    / 0003  ",
+    "end": " reviewed on 5 December 2026. Later code or hardware changes should be recorded in  / a new revision. "
+  }
+]

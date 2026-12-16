@@ -1,0 +1,36 @@
+const { chromium } = require('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const path = require('path');
+const { pathToFileURL } = require('url');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--allow-file-access-from-files','--enable-webgl','--use-angle=swiftshader']});
+ const page=await browser.newPage({viewport:{width:1400,height:900},deviceScaleFactor:1.5});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(pathToFileURL(path.resolve(__dirname,'../../../tracking/app/index.html')).href);
+ await page.waitForTimeout(1800);
+ const dest=path.join(__dirname,'images');
+ await page.screenshot({path:path.join(dest,'01_dashboard.png')});
+ await page.locator('#bench-mode').click();
+ await page.locator('.command-card').evaluate(e=>e.open=true);
+ await page.screenshot({path:path.join(dest,'02_bench.png')});
+ await page.locator('#view-side').click();
+ await page.screenshot({path:path.join(dest,'03_side.png')});
+ await page.locator('#track-mode').click();
+ await page.screenshot({path:path.join(dest,'04_tracking.png')});
+ await page.evaluate(async()=>{
+  const c=document.createElement('canvas'); c.width=1280;c.height=720;
+  const x=c.getContext('2d');x.fillStyle='#e8e5df';x.fillRect(0,0,1280,720);
+  x.fillStyle='#73b9e4';x.beginPath();x.ellipse(360,240,65,82,0,0,Math.PI*2);x.fill();
+  x.strokeStyle='#777';x.lineWidth=2;x.beginPath();x.moveTo(360,320);x.lineTo(380,580);x.stroke();
+  const v=document.querySelector('#balloon-video');v.srcObject=c.captureStream(15);await v.play();
+  document.querySelector('#camera-status').hidden=true;
+  globalThis.FinLabBalloon.start(v);window.reportCanvas=c;
+ });
+ await page.waitForTimeout(600);
+ await page.screenshot({path:path.join(dest,'05_synthetic_tracking.png')});
+ await page.evaluate(()=>globalThis.FinLabBalloon.stop());
+ await page.locator('#open-angle-demo').click();
+ await page.locator('#demo-position').fill('4');
+ await page.screenshot({path:path.join(dest,'06_demo.png')});
+ console.log(JSON.stringify({screenshots:6,errors}));
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

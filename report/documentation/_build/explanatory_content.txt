@@ -1,0 +1,348 @@
+# Project status and scope
+Fin Lab now has the main software pieces needed to inspect a four-fin assembly, identify servo wiring on a bench, display MPU6050 measurements and experiment with a sky-blue camera target. The browser interface, local Python bridge, Arduino control sketch and desktop tracking application are present in the project folder. The current firmware contains proportional fin mixing for calibrated MPU tilt and a separate vision-input override.
+The useful distinction is between an implemented feature and a demonstrated result. The files establish how the system is intended to behave. They do not establish that the current sketch has been uploaded to the connected board, that each fin moves in the correct physical direction, or that the assembly has met any stability or tracking target. No bench measurement log, flight result, calibrated camera record or signed test sheet was found in the reviewed folder.
+This report records the project as it exists on 5 December 2026. It is based on D:\FIN ARDUNI, including the README, browser sources, bridge scripts, three Arduino sketches, desktop tracker and supplied CAD file. It does not reconstruct earlier conversations or claim a dated development history that is absent from those files. Source identifiers such as [S01] refer to the source register at the end of the report.
+## What is in place
+|Area|Present work|Evidence boundary|
+|Assembly inspection|Original STEP file and a packed exterior mesh, WebGL view, orbit, zoom, selection and fin animation|The display is available; animation pivots are illustrative rather than a measured linkage model.|
+|Bench work|Four channel tiles, single-channel wiggle, manual angles, fin identification and browser calibration storage|A serial acknowledgement confirms a command reply, not measured fin position.|
+|Live orientation|COM7 bridge, server-sent telemetry, roll/pitch readouts and gravity-based model pose|No absolute yaw; browser pose and firmware tilt use different estimation paths.|
+|Onboard control|MPU calibration, complementary filter, LIVE/BENCH modes, bounded fin mixing and vision override|Control direction, gain and physical limits still require verification on the assembly.|
+|Browser tracking|Mirrored camera, sky-blue pixel centroid, offset display and VISION messages|Color-based detection; no shape recognition, distance estimate or IMU fusion.|
+|Desktop tracking|OpenCV masking, contour selection, smoothing, optical-flow velocity and PySide6 display|A separate analysis application; it does not send servo commands in the reviewed code.|
+The most complete way to read the project is as a bench development platform with implemented control paths. Treating it as a validated autonomous vehicle would go beyond the evidence. [S01–S20]
+@figure 01_dashboard.png|The actual Fin Lab dashboard opened offline. No live sensor was connected for this capture; the interface correctly shows “No IMU feed.”
+
+# How the system fits together
+The browser is the operator interface. It loads the assembly, renders its pose, exposes bench controls and processes camera frames. It cannot directly open the Arduino serial port through the current implementation. Commands travel over local HTTP to Python, which owns the serial connection. Sensor text travels in the opposite direction: Arduino to Python, then Python to the browser through an event stream. [S02, S06, S07]
+The firmware is responsible for the actual control decision. In LIVE mode it calculates fin commands from either calibrated MPU errors or fresh camera errors. In BENCH mode it holds the manually commanded values. The camera loop does not stream a complete set of four servo angles; it sends two errors and leaves the firmware mixer to turn those errors into four outputs. [S07, S09]
+The desktop tracker is a separate route through the image-processing work. It opens a camera itself, detects a blue object, estimates its image motion and displays offsets. The bridge also contains an optional JPEG endpoint that reuses those desktop analysis classes. The current browser tracker performs its own JavaScript pixel scan and does not call that endpoint. These implementations share the general aim of locating a sky-blue target, but they are not one common tracking pipeline. [S05, S07, S08, S10–S17]
+@figure 07_architecture.png|System architecture derived from the current source files. Arrows show information paths, not measured timing or performance.
+## Three browser tabs and two firmware modes
+The browser has Live orientation, Bench fin test and Track Balloon tabs. The Arduino has only LIVE and BENCH control modes. Track Balloon is a browser workflow that uses the firmware's LIVE mixer with vision input selected. Merely displaying the tracking tab does not create a third Arduino mode. [S02, S03, S09]
+Opening the page from disk supports model inspection, but the page disables physical bench enabling under the file: protocol. The live bridge serves the same interface at http://127.0.0.1:8765/. Camera startup also expects the browser's media-device API to be available. The README directs the operator to use the local server for physical bench testing and live data. [S01–S03]
+
+# Files, entry points and dependencies
+The root Fin Lab launcher locates the serial bridge relative to the project folder and starts it with COM7 selected. This makes it convenient to run from PyCharm without relying on the IDE’s working-directory setting. It does not automatically discover a different board port. If the device uses another port, select it through the bridge’s port option. [S21]
+|Location|Purpose|How it is used|
+|run_fin_lab.py|Convenience launcher|Starts the COM7 bridge.|
+|app/|Browser application|Static HTML, CSS and JavaScript, including the packed CAD mesh.|
+|bridge/read_mpu_com7.py|Serial reader and local web server|Owns serial access, forwards telemetry and validates commands.|
+|bridge/balloon_preview.py|Optional desktop analysis adapter|Accepts decoded JPEG frames and keeps short-lived tracking sessions.|
+|firmware/active_fin_control/|Current Fin Lab Arduino sketch|Provides the text protocol and two control modes.|
+|cad/ACtIVE FIN.step|Original assembly exchange file|Used for CAD inspection; not parsed by the browser at runtime.|
+|X Balloon_tracking/|Desktop camera application|OpenCV processing and PySide6 interface.|
+|X Balloon_tracking/ardunio code/|Two earlier/special-purpose sketches|A four-angle command sketch and a fixed 90° servo test.|
+The browser loads five kinds of material in a deliberate order: the assembly geometry, the 3D renderer, the sensor-reading helpers, the balloon view and the application controls. These components share their results inside the page. No separate browser framework or package-manager build step is needed by the reviewed interface. The 3D view uses WebGL, the browser graphics system. [S02–S06]
+The serial bridge needs pySerial alongside Python’s standard tools. The desktop tracker requires OpenCV version 4.9 or later, NumPy 1.26 or later and PySide6 6.8 or later, according to its dependency record. These are minimum requirements rather than verified installed versions. The bridge loads its optional vision tools only when image analysis is requested, so normal serial work is separate from that dependency path. [S07, S08, S18]
+No root requirements file, automated build pipeline or project test suite was found among the reviewed project files. The report's verification checks are listed separately and should not be confused with a maintained test suite.
+
+# Assembly model and mechanical record
+The CAD source is cad/ACtIVE FIN.step, a 77,516,624-byte STEP exchange file. Its header records a timestamp of 29 November 2026 at 17:26:25 +05:30, ST-DEVELOPER v20.2 as the preprocessor and Autodesk Translation Framework v15.17.0.0 as the originating system. Its declared schema is AUTOMOTIVE_DESIGN, associated with the AP214 family. These are file-header facts; the timestamp is not evidence of when the physical assembly was built. [S22]
+The browser does not load that 77.5 MB file. It loads app/cad-model.js, a 1,669,638-byte packed exterior drawing mesh. Decoding the supplied data gives 10 parts and 34,777 triangles. The assembly labels in that mesh are Untitled:1, canards:1, ec bay:1 and payload:1. These labels provide useful structure, but the report does not infer material specifications, dimensions or manufacturing tolerances from their names. [S23]
+The renderer decodes signed 16-bit values. Position components are divided by 4096 and normal components by 32767. Parts 3 through 6 within canards:1 are assigned to the four animated fins. If four CAD fins and a body are available, the imported display is used; otherwise a procedurally constructed body, nose, fin housing and blade set provides a fallback view. [S04, S23]
+@figure 03_side.png|Actual side view of the supplied display mesh in the bench interface. The image documents the visualization, not a dimensional inspection.
+## What the model can and cannot establish
+The model starts nose-up. Front, Side and Reset buttons set standard camera orientations; drag or arrow keys orbit, and wheel or plus/minus controls zoom. An Edges control draws selected geometric feature lines. Fin selection uses a color-coded picking pass, so clicking a visible blade can select its corresponding fin. [S04]
+Fin animation rotates around an illustrative pivot in the imported display frame. The README explicitly notes that real linkage travel can differ. A degree of servo-command change should therefore not be treated as a measured degree of aerodynamic blade rotation. The source also does not provide a structural analysis, center-of-gravity measurement, inertia tensor, aerodynamic coefficient set or tolerance stack. Those remain separate engineering records. [S01, S04]
+The STEP file remains the appropriate starting point for detailed CAD inspection. For a future mechanical release, the useful additions would be dimensioned drawings, part materials, assembly instructions, fastener details, servo mounting geometry and measured blade travel. They are proposed follow-up records, not completed project outputs.
+
+# Hardware connections and channel identity
+The current sketch configures four Servo outputs on digital pins 3, 9, 5 and 6, in that order. It uses Wire for MPU6050 communication and address 0x68 by default. Its comment notes 0x69 as the alternative when AD0 is high. The earlier balloon_fins sketch explicitly describes Uno/Nano SDA on A4, SCL on A5, AD0 grounded and a separate servo supply sharing ground with the Arduino. [S09, S19]
+@figure 08_connections.png|Logical connection map compiled from the sketches. It is not a verified wiring photograph or a manufacturer-specific power schematic.
+|Current channel|Signal pin|Firmware's assumed physical fin|Pitch coefficient|Roll coefficient|
+|1|D3|Left|+1|0|
+|2|D9|Front|0|+1|
+|3|D5|Right|−1|0|
+|4|D6|Back|0|−1|
+The fixed firmware order matters. The bench interface discovers which physical fin is connected to each signal pin and saves that association for the visual preview. It does not change the Arduino’s pitch and roll mixing settings or pin order. When observed wiring differs from the onboard assumptions, the wiring or firmware configuration must be reconciled after identification. [S03, S09]
+Servo model, rated voltage, stall current, torque, horn geometry, cable lengths and supply capacity are not specified in the project folder. A complete bill of materials cannot be reconstructed from pin numbers alone. The connection diagram deliberately avoids inventing part numbers or power ratings. Verify the markings and documentation for the actual sensor breakout and servos before fixing a final electrical design.
+The servo angle reported by the Arduino is the most recent requested angle. The project has no sensor returning the measured horn or blade position. A servo may therefore be disconnected, stalled or mechanically reversed while the software continues to report its requested angle. Physical observation remains necessary when checking movement. [S09]
+
+# Coordinate frames, tilt and naming
+The project records the mounted MPU frame as +X toward vehicle-left, +Y down the body and +Z forward toward the viewer standing in front of the MPU face. The model's local frame instead uses +X along the nose/up direction, +Y toward vehicle-left and +Z forward. The browser applies the mapping [x, y, z]MPU → [−y, x, z]model before computing orientation. [S01, S06, S09]
+@figure 09_axes.png|Fin names and the confirmed mounting convention used by the current code. The front is the operator-facing side of the upright model.
+The firmware calls left/right lean “roll” and toward/away lean “pitch,” using the mounted sensor frame shown above. The accelerometer estimates those inclinations from the direction of gravity. The gyroscope then tracks changes between observations: the corrected Z-axis rate contributes with a reversed sign to roll, and the corrected X-axis rate contributes to pitch. These choices are tied to the documented mounting orientation. [S09]
+Yaw requires particular care. The MPU display leaves absolute yaw blank. The camera's horizontal image angle was named yaw in some variables and in the angle-demo dialog, while the current tracking pane labels that quantity Roll position and sends it as the roll field of VISION. It is a horizontal image-plane offset, not a measured vehicle yaw angle. This terminology difference is present in the source and should be resolved before combining subsystems. [S02, S05, S06]
+The browser also establishes its upright pose from the first acceptable fresh acceleration sample. The firmware establishes its pitch and roll references during startup calibration. These references may be taken at different moments. A visually upright model and a zero firmware tilt reading are therefore not guaranteed to represent exactly the same reference capture. [S03, S09]
+
+# Arduino startup and MPU6050 acquisition
+At startup the sketch begins serial communication at 115200 baud, attaches the four servos and centers them. It starts I²C, applies a 3000 μs Wire timeout and waits 100 ms. It then wakes the MPU and writes register settings for gyro range, accelerometer range and the digital low-pass filter. Failure to configure the sensor enters a centered halt loop that prints a diagnostic and repeatedly requests neutral. [S09]
+|Register|Written value|Role in this sketch|
+|0x6B|0|Wake the MPU6050.|
+|0x1B|0|Select the gyro range used by the 131.0 scaling factor.|
+|0x1C|0|Select the acceleration range used by the 16384.0 scaling factor.|
+|0x1A|3|Enable the sensor low-pass setting described in the source comments.|
+The data read begins at register 0x3B and requests 14 bytes. Seven signed 16-bit words are assembled. The temperature word is present in that block but is not used by the control calculation. Acceleration is converted with raw/16384.0 to g, and angular rate with raw/131.0 to degrees per second. [S09]
+Calibration asks the operator to hold the vehicle still in the desired reference position, waits one second and averages 400 samples with a 5 ms delay between samples. The delay contribution is about two seconds, so startup includes roughly three seconds of explicit calibration waiting plus I²C and other execution time. This is an estimate from the code, not a measured boot time. [S09]
+The average gyro readings become the three bias terms. Average acceleration becomes the initial roll and pitch and their stored references. Calibration runs on each reset; no saved bias record, temperature compensation model or in-use recalibration command is implemented in the reviewed sketch. Movement during calibration can become part of the assumed reference or bias, so a repeatable startup position is part of the operating procedure.
+
+# Firmware orientation filter and timing
+The main loop processes incoming commands first and then waits until at least 10,000 μs have elapsed since the previous sensor update. This is a nominal 100 Hz scheduling condition, not a guarantee of a fixed 100 Hz measured sample rate. Actual timing depends on I²C, serial processing and the rest of the loop. [S09]
+Gyro rates propagate the stored roll and pitch estimates using the measured elapsed time. Roll is wrapped into −180° to +180°. When acceleration magnitude is between 0.8 g and 1.2 g, the accelerometer is allowed to correct the estimate. Outside that interval the code retains gyro propagation without that gravity correction. This rejects some acceleration and vibration effects; it does not make the estimator independent of vehicle dynamics. [S09]
+The complementary filter has a 0.5-second time constant. At a 10-millisecond update interval, the acceleration observation contributes approximately 1.96% of the correction step; the rest retains the orientation carried forward using angular rate. Roll differences are handled across the ±180° boundary so that a small change near that boundary is not mistaken for a nearly complete revolution. [S09]
+If dt exceeds 0.1 s, the estimate is left unchanged for that update and LIVE outputs are centered. A failed MPU read also centers outputs in LIVE mode. BENCH mode is treated differently: it preserves manual output rather than centering on every sensor failure. The diagnostic text “MPU read failed; servos centered.” is printed by that failure branch even though the actual centering call is conditional on LIVE mode. [S09]
+Telemetry is printed every 250 ms, nominally 4 Hz. This lower reporting rate keeps text printing separate from the faster control schedule. It also means the browser view updates from a much sparser stream than the onboard control calculation. A smooth screen animation should not be read as proof of a particular control-loop response time.
+
+# Fin control, modes and actual output behavior
+The board starts in LIVE mode. With vision inactive, it compares the estimated pitch and roll with the reference position saved during calibration. Pitch acts on the Left and Right fins in opposite directions; roll acts on Front and Back in opposite directions. The default control gain is 1.0. All channels use a 90° neutral, a 60° lower bound and a 120° upper bound. [S09]
+@figure 10_control.png|Input selection and fin mixing in LIVE mode. These are implemented software paths; their physical corrective direction still needs verification.
+Each fin receives a contribution from the selected pitch or roll error, multiplied by the configured gain and the direction assigned to that fin. This contribution is added to its neutral angle, converted to a whole-degree command and limited to its permitted range. At the current gain, a 15° pitch error produces nominal opposite 15° adjustments on the left and right pair before whole-degree conversion. [S09]
+## Integer behavior in the current sketch
+The current whole-degree conversion is not symmetric around neutral. For a 90° neutral and a negative 1° adjustment, the implemented calculation requests 88° rather than the nominal 89°. A positive 1° adjustment gives 91°. This behavior was identified during file review and should be verified and corrected before a symmetric response is assumed. The report documents the issue; it does not change the firmware. [S09]
+@figure 12_mixing.png|Nominal continuous mixing and saturation before the sketch's integer conversion. The asymmetry described above is not plotted in these idealized curves.
+## BENCH, centering and returning to LIVE
+Selecting BENCH clears camera selection, centers all channels and allows individual manual angle requests. Manual angle requests are rejected outside BENCH. Selecting LIVE also clears camera selection and centers the fins once, after which automatic control resumes. The centering action requests neutral and clears camera selection without changing the current mode. In LIVE, the next automatic update can move the fins again. [S09]
+This affects the dashboard wording. Disabling “Enable physical servos” returns the board to LIVE; it does not detach the servos or create an electrically inactive output state. It centers at the mode transition, then LIVE control continues. Leaving the bench workflow likewise returns through that path when output was enabled. The interface's “Physical output off” status should therefore be read as manual bench output being disabled, rather than a promise that no physical servo movement can occur. [S03, S09]
+There is no general serial-disconnect watchdog for BENCH in the current sketch. If the host disappears, the last bench command remains. In LIVE without vision, the onboard MPU loop continues independently of the browser. These behaviors differ from the earlier balloon_fins sketch, which has a two-second host-command timeout. [S09, S19]
+
+# Vision selection, loss of target and stale input
+A valid camera update stores the vertical and horizontal target errors and the time they arrived. In LIVE mode, a fresh camera session replaces the MPU errors selected for fin mixing. Sensor acquisition and orientation estimation continue in the background, but their errors no longer drive the fins while that vision source is selected. The project does not fuse the camera and MPU into a single orientation or pointing estimate. [S09]
+A camera update is fresh for less than 500 milliseconds. If the selected vision session stops updating, both selected errors become zero and the fins are requested toward neutral. The board keeps the vision session selected during this pause; it does not automatically substitute MPU errors. A fresh update restores camera-driven errors, while ending the vision session restores the MPU path in LIVE mode. [S09]
+The browser sends zero pitch and roll when no qualifying sky-blue pixels are found. This keeps an active vision session at zero error while searching. Stopping the camera or leaving the tracking tab ends camera selection if vision messages had been sent. A sudden page or process failure may prevent that last message; the firmware's 500 ms freshness check handles that case by choosing zero errors while the vision session remains active. [S03, S05, S09]
+The current camera sender does not inspect the returned success status or message. A failed HTTP request can therefore leave the visual tracker running without an obvious delivery warning. The bridge also forwards camera updates without waiting for a board acknowledgement. A moving screen marker, a successful local request and actual fin movement are separate observations. A diagnostic page exposes the last camera-command reply and stored servo telemetry for further checking. [S05, S07]
+No gain schedule, integral term, derivative term, rate limit, aerodynamic model or vision/IMU coordinate fusion appears in this control implementation. These are limits of the present scope, not claims that they are required in one particular future design.
+
+# Local bridge, serial ownership and event delivery
+The Python bridge runs a local web server alongside a background serial reader. It serves the dashboard at 127.0.0.1 on port 8765. The interface files are selected from an explicit list, and the current Arduino sketch can be downloaded through the page. Requests are checked against the expected local address. [S07]
+Only the bridge should own COM7 during this workflow. The README instructs the operator to close Arduino Serial Monitor. The port is configured at 115200 baud, a 0.25 s read timeout and a 0.5 s write timeout. DTR and RTS are set false before opening the selected port, with the intent of avoiding an additional line toggle after selection. Opening behavior still depends on the actual USB board and driver; it was not physically tested during preparation of this report. [S01, S07]
+The serial reader assembles complete newline-terminated records. It keeps a pending buffer and discards an oversized record until a newline arrives. MAX_LINE_BYTES is 4096. This prevents an incomplete fragment from being treated as a complete telemetry sample and limits the accepted record size. [S07]
+Lines starting with Acc[g] and containing the gyro separator are treated as MPU telemetry. The full line is retained for diagnostic servo telemetry. The portion before Servo[deg] is published to the browser and printed to the terminal. Other lines pass through command-reply handling; they are not all displayed as general sensor diagnostics in the UI. This is why a firmware error message can be absent from the main serial box even though the browser eventually reports stale data. [S07]
+If serial access fails, the bridge detaches and closes the handle, publishes a serial-fault event and retries after a one-second wait. The server can remain available while the hardware connection is being retried. Reopening COM7 is therefore automatic, but successful reconnect behavior on the physical board remains a bench check. [S07]
+The event stream stores the latest published event with a revision number; it is not a persistent history or a replayable log. Clients receive the latest state after a revision change. A 10-second wait with no new state produces a keepalive comment. No long-term telemetry file is created by this code. For experiments that require plots or repeatable evidence, deliberate data recording still needs to be added or performed separately. [S07]
+
+# HTTP endpoints and command protocol
+The protocol is text over serial with newline terminators. Browser requests use JSON over local HTTP. Commands with finite angle fields are formatted to three decimal places where appropriate. The bridge's ordinary command path serializes requests and waits up to two seconds for an exact expected board reply or an error. Vision commands use a non-waiting path to avoid holding up the high-frequency camera sender. [S07]
+|Local service|Access type|Purpose|
+|/ and mapped app assets|Read|Serve the interface and its scripts, styles and CAD mesh.|
+|/imu|Read|Stream waiting, mpu and serial-fault events using text/event-stream.|
+|/bench-info|Read|Return acknowledgement support and the selected port; not a physical connectivity test.|
+|/vision-status|Read|Return serial connection state, last vision reply, its age and stored servo telemetry.|
+|/servo|Submit|Validate JSON and forward a mode, manual, echo or vision command.|
+|/balloon-preview|Submit|Decode a JPEG and run optional desktop tracking analysis.|
+|/firmware/active_fin_control/active_fin_control.ino|Read|Download the current sketch.|
+The /servo body must be between 1 and 256 bytes. Invalid JSON, request types or validated values produce a 400 response. Serial failures produce 503. A successful ordinary command response means the expected board acknowledgement was received; a successful vision response means the fast forwarding operation completed. [S07]
+|Operator action|What the system does|Meaning of a reply|
+|Select BENCH mode|Centers the fins and accepts individual manual requests|The board has accepted manual bench control.|
+|Select LIVE mode|Centers once and resumes the selected automatic control path|Automatic control can move the fins again.|
+|Request an individual angle|Updates one channel within the bench bounds|Confirms the requested command, not measured fin motion.|
+|Center the fins|Requests neutral and clears camera selection|The current control mode remains unchanged.|
+|Check the tilt echo|Sends numerical text to the board and receives it back|Checks communication; it does not command a correction.|
+|Send camera errors|Forwards horizontal and vertical target offsets|The fast bridge response does not wait for a board acknowledgement.|
+|End the camera session|Clears camera selection|LIVE mode returns to the MPU error source.|
+The bridge validates SET channels from 1 to 4 and integer angles from 60 to 120. The echo and vision fields must be finite numbers between −360 and +360. Firmware VISION parsing separately checks both values and rejects trailing non-whitespace text. The firmware receives a 40-byte command buffer, while the earlier four-angle sketch uses a different 64-byte buffer. [S07, S09, S19]
+The board can report invalid vision input, a missing BENCH mode, an invalid channel, an unknown command or an overlong message. Direct serial commands are parsed differently from the more strictly validated browser path. The current sketch resets its message buffer on overflow, whereas the alternative four-angle sketch discards the remaining text through the end of the line. More consistent rejection of incomplete or malformed messages remains a useful follow-up. [S09, S19]
+
+# Browser bench workflow and saved calibration
+The bench workflow starts with unknown pin assignments. The operator stands the assembly upright with the MPU face toward them, calls the nearest fin Front, and identifies the other fins from that viewpoint. Choosing a pin selects it without commanding motion. Enabling the bench outputs requests MODE BENCH and waits for the board acknowledgement before presenting physical bench control as ready. [S01, S03]
+@figure 02_bench.png|Actual bench interface opened offline, showing unknown assignments and the manual calibration section. Physical output is unavailable in this offline capture.
+Wiggle tests only the selected channel. It requests the starting command plus 6°, then minus 6°, then the original command, with 500 ms waits between the two offset stages. Commands are clamped to the 60°–120° interval, so a starting point near a limit gives a smaller movement on that side. After the sequence, the operator records the fin that visibly moved. [S03]
+The interface protects one-to-one assignments. If a new observation would replace a saved association, it presents the affected pair and waits for the operator's replacement action. A successful observation advances to another unidentified pin when one remains. “Nothing moved” keeps the saved mapping unchanged and gives a wiring/power check message. A saved association can also be forgotten under manual calibration. [S03]
+The browser saves a channel association, preview neutral and visual reversal for each fin. Neutral values must remain within 60°–120°, and duplicate channel assignments are rejected when saved settings are loaded. If browser storage is unavailable, the interface warns that changes last only for the current session. Settings belong to that browser profile and page origin, so another browser or local address can have a different saved map. [S03]
+Neutral and Reverse visual movement change the displayed blade deflection relative to the requested servo angle. They do not change onboard neutral values, reverse the physical control mixer or measure linkage travel. With physical bench output disabled, an explicitly selected unassigned blade can be previewed without creating a wiring association. [S03]
+The browser serializes ordinary servo requests through a promise queue. Per-channel revisions and a generation counter prevent superseded slider values or obsolete wiggle steps from becoming current actions after a mode transition. The UI still relies on the bridge and board for actual command execution and on the operator for actual motion confirmation. [S03]
+
+# Live telemetry and the 3D pose
+The telemetry helper recognizes signed decimal and scientific-notation values in the Acc[g] fields. It reads optional Tilt[deg] roll and pitch fields without reformatting their printed strings. The readout can therefore preserve the precision supplied by the firmware. The current firmware prints acceleration to two decimal places, gyro to one and tilt to one. [S06, S09]
+Each live telemetry record contains three acceleration values, three corrected angular-rate values, roll and pitch relative to the calibrated reference, and four requested servo angles. The bridge keeps the full record for diagnostic use but removes the servo-angle portion from the main text stream delivered to the dashboard. Consequently, the main serial display is not a direct display of measured fin position. [S07, S09]
+The model's pose is calculated from acceleration rather than the firmware's complementary-filter roll and pitch. The browser normalizes acceleration only when magnitude is within 0.8–1.2 g and the sample is fresh and newer than the last accepted gravity update. It smooths that direction with a time-dependent weight based on a 450 ms time constant and caps the elapsed interval used for a resumed update at 500 ms. [S03, S06]
+The first acceptable gravity observation establishes the browser’s upright reference. The renderer computes a three-dimensional rotation that aligns the current gravity direction with that reference. A special case handles the nearly upside-down orientation. Visual changes are blended over 70 milliseconds to avoid an abrupt screen jump. [S03, S06]
+The connection status becomes stale after 1500 ms without a fresh sample, checked every 250 ms. The displayed pose holds its last valid reading. This stale-screen behavior does not command a firmware stop. The Arduino may continue LIVE control or hold BENCH values depending on its current mode. [S03, S09]
+The live fin animation is a simulation. Reported pitch moves the Left and Right display fins in opposite directions, and reported roll similarly moves Front and Back. Each displayed error is limited to 30° either way. This preview does not use actual servo-angle telemetry or camera commands. During vision control, physical fins can therefore respond to camera offsets while the animation represents a different signal. [S03, S07, S09]
+The tilt echo visible in the browser checks that numerical information can travel to the board and return. The board repeats that information without using it as a control input. A failed echo produces a five-second pause before retrying. A successful round trip confirms a compatible communication path, not a physically successful correction. [S03, S07, S09]
+
+# Browser camera acquisition and color detection
+Start camera asks for video with an ideal 1280×720 resolution and no audio. An explicit device ID can be selected when multiple cameras are enumerated. The code cancels obsolete startup requests, stops their tracks and applies a 30-second startup timeout. It reports blocked permission, missing device, busy/unreadable camera and disconnected-camera conditions through the status text. [S03]
+Each available video frame is processed in step with the browser’s animation cycle. The analysis image is no more than 320 pixels wide, keeps its original aspect ratio and is not enlarged when the camera supplies a smaller image. It is mirrored before analysis so that the detection coordinates follow the displayed convention. The detector examines the pixels and collects qualifying sky-blue locations. [S05]
+|Browser pixel condition|Requirement|
+|Blue intensity|B ≥ 105|
+|Green intensity|G ≥ 65|
+|Red intensity|R ≤ 175|
+|Blue dominance|B ≥ 1.35 × R|
+|Green dominance|G ≥ 1.12 × R|
+|Detection size|At least 20 qualifying pixels in the analysis frame|
+The detector returns the mean x and y of all qualifying pixels. It also finds their overall bounding box and uses at least a 7-pixel radius, otherwise half the bounding-box diagonal, for the displayed circle. This is deliberately independent of shape. It does not divide blue regions into objects, choose the largest connected component or verify a balloon outline. Two separate blue objects can pull the centroid between them, and a blue background can dominate the result. [S05]
+@figure 05_synthetic_tracking.png|Actual browser detector and overlay processing a generated sky-blue test frame. The balloon image is synthetic; no physical camera, serial link or servo result is represented.
+The offset pane maps the detected center into a fixed 480×360 display. Its center crosshair gives the reference and a line connects that reference to the target point. The marker is an image-coordinate visualization. It does not represent a mapped location in the room or a target range. Detection performance under shadows, glare, sky backgrounds, changing exposure or multiple blue objects is not measured in the project files.
+
+# Image offsets, camera angles and the demonstration
+The browser measures horizontal displacement from the image center and vertical displacement upward from that center. A target to the right of the mirrored image gives a positive horizontal error; a target above center gives a positive pitch error. Horizontal field of view is configured as 70°. The vertical field of view is derived from that value and the frame’s aspect ratio. [S05]
+The browser converts displacement into an angle using a uniform fraction of the assumed field of view. In a 320-by-180 analysis image, a target 32 pixels right of center gives +7° horizontally. A target 18 pixels above center gives approximately +4.3° vertically with the derived vertical field of view. These are calculated examples that explain the conversion, rather than observations of camera accuracy. [S05]
+The desktop application uses a pinhole-camera calculation with focal lengths derived from its configured fields of view. It converts the target’s displacement into a viewing angle, with positive pitch pointing up. For the same 320-pixel width, assumed 70° horizontal field of view and 32-pixel rightward offset, this method gives about +7.97°, compared with the browser’s +7.00°. The two estimates meet at the assumed image edge but differ within the frame. [S05, S15]
+@figure 11_angles.png|Calculated comparison of the current linear browser conversion and the desktop pinhole conversion. The chart uses configuration values and is not a calibration result.
+The browser's Angle demo contains five fixed example positions in a 480×360 frame. Its displayed pitch and yaw values are stored constants. They illustrate sign and displacement, but they are not recalculated by the live detector's linear formulas. For example, the far-right example stores yaw +21.8° for dx +144 px, whereas the browser's linear 70° conversion would give +21.0°. Treat the demo as an illustration rather than a numerical acceptance test. [S05]
+@figure 06_demo.png|The built-in simulated angle dialog. Its fixed example values use yaw terminology, while the live tracking pane labels the horizontal signal Roll position.
+Camera FOV is configured, not measured. No intrinsic calibration matrix, distortion coefficients, camera-to-vehicle rotation or image timestamp synchronization is stored in the project. The camera angles should therefore be described as approximate image-plane errors. They cannot by themselves establish vehicle orientation, target distance or a fused guidance state.
+
+# Desktop balloon detector
+The desktop application has its own entry point and opens a PySide6 window using the Fusion appearance. Its default configuration selects camera index 1, requests 1280×720 at 30 frames per second, and assumes a 70° horizontal and 43° vertical field of view. Resolution and camera index can be changed in the interface. It does not silently switch to the usual built-in camera at index 0. [S10, S16, S17]
+The desktop detector begins with a 5-by-5 Gaussian blur to reduce small variations in the image. It converts the camera’s blue, green and red channels into a hue, saturation and brightness representation. The accepted hue range is 80–115 on OpenCV’s scale, with minimum saturation 40 and minimum brightness 45. A separate check requires blue intensity above 65, at least 8 levels above green and at least 25 above red. Both tests must accept the pixel. [S11]
+The detector uses a 7×7 elliptical morphology kernel: opening once and closing three times. It then examines external contours, rejects areas below 80 pixels and enclosing-circle radii below 4 pixels, and selects the largest remaining contour by area. A minimum enclosing circle supplies the raw center and radius. [S10, S11]
+The desktop detector calculates how circular each candidate contour is and records that value with the detection. A circularity setting of 0.42 exists in the configuration, but the detector does not currently use it to reject candidates. It would therefore be inaccurate to say the detector enforces a circular balloon shape. An elongated blue shape can still be selected if it survives the other filters. [S10, S11]
+|Feature|Browser detector|Desktop detector|
+|Working color space|Direct RGB pixel ratios|Blurred BGR channels plus HSV mask|
+|Object separation|All matching pixels pooled|External contours; largest valid area|
+|Cleanup|None beyond threshold and count|Morphological opening and closing|
+|Shape threshold|None|Circularity calculated but not enforced|
+|Temporal center filter|None in detector|Tracker applies EMA smoothing|
+|Angle model|Linear across configured FOV|Pinhole camera geometry|
+|Servo transmission|VISION via local bridge|No serial command sender in reviewed app|
+The different minimum sizes are also applied at different image resolutions. A threshold of 20 pixels in a downsampled browser frame should not be compared directly with an 80-pixel contour threshold at a desktop camera resolution. Lighting, exposure and frame dimensions all affect what these thresholds accept.
+
+# Desktop tracking, velocity and target loss
+The desktop tracker keeps a smoothed center and radius, the number of missed observations, the previous grayscale frame, nearby image features, the latest raw detection and an estimated velocity. A new detection more than 320 pixels from the current smoothed center is rejected as an implausible jump. This is an absolute pixel threshold, so its meaning changes with image resolution and target size. [S10, S12]
+When a valid detection is available, its center and radius are updated with an exponential moving average using a smoothing factor of 0.35. The first detection initializes the smoothed values directly. Later values contribute 35% of the new observation and retain 65% of the previous estimate. Smoothing reduces visible jitter at the cost of lag. The project does not include a measured lag or noise study. [S12]
+The motion estimator looks for up to 45 useful image corners near the detected target. It uses a quality threshold of 0.01, a four-pixel minimum separation and a seven-pixel feature block. On the next frame, optical flow follows those features through a 21-by-21 search window using a multiscale image pyramid. If at least three valid features remain, their median movement over the elapsed time supplies the velocity observation. Otherwise, movement of the raw detected center supplies a fallback. [S12]
+Velocity observations with magnitude below 1800 pixels/s are blended as 0.32 × new motion + 0.68 × previous velocity. The result is projected forward for 0.20, 0.40, 0.60, 0.80 and 1.00 seconds. The UI draws this path and a short velocity arrow. This is constant-velocity image-space extrapolation, not a ballistic trajectory or a prediction of fin motion. [S12, S16]
+When detection is absent, the tracker counts another missed frame, clears its optical-flow features and returns no valid target center. For up to eight missed frames after an existing target, it reports LOST. After that it reports SEARCHING and clears the smoothed center and radius. A predicted target point is never presented as a real detection during this loss period. [S12]
+The target-loss path does not clear every part of the tracking history. Some raw observations, timestamps and velocity can survive until reacquisition. The desktop Reset tracking button clears the displayed state but does not reset the tracker running inside the camera worker. These differences matter when planning a reset or reacquisition experiment. [S12, S16]
+
+# Desktop camera, interface and optional JPEG analysis
+The desktop application captures video in a separate worker thread so that image acquisition is separated from the main window. On Windows it first tries DirectShow and then a general capture backend if needed, while keeping the selected camera index. It requests the chosen resolution and frame rate, mirrors each frame before detection and supplies a grayscale image for motion estimation. The viewer receives the image, tracking result and estimated frame rate. [S13]
+The displayed frame-rate estimate gives 15% weight to the latest frame interval and retains 85% of the previous estimate. It is a live software indicator rather than a stored benchmark. A capture failure produces an error, exits the loop and releases the camera. Stopping requests the worker to finish and waits up to two seconds. [S13]
+The main window offers camera index 0–16 and three resolutions: 1280×720, 1920×1080 and 640×480. It displays the annotated image on the left and an offset panel on the right. The overlay includes center crosshair, target ring, vector to image center, velocity arrow, projected path and pixel offsets. The status line includes tracking source, FPS, offsets, yaw/pitch and image velocity. [S16]
+The desktop offset panel scales the target marker to fit within the widget and limits it to the visible area. Its “Separation” value combines the horizontal and vertical angular components into one magnitude. That value is an image-angle summary, not an independently measured spatial separation. The displayed angles are explicitly approximate. [S15, S16]
+The bridge's /balloon-preview endpoint expects image/jpeg and a body from 1 to 500,000 bytes. The analysis adapter accepts a lowercase hexadecimal-and-hyphen session string matching a 36-character pattern, decodes the frame with OpenCV and rejects frames whose pixel area exceeds 1280×720. The session pattern is not a full semantic UUID validation. [S07, S08]
+Optional image-analysis sessions expire after 15 seconds without a new frame, and at most four are retained. Access is coordinated to keep session state consistent. Each session has its own detector and tracker. The response includes detection status, motion source, center, radius, pixel displacement and approximate horizontal and vertical angles. The current browser tracker does not use this service, so these limits do not apply to its local pixel analysis. [S08]
+
+# The two additional Arduino sketches
+The X Balloon_tracking/ardunio code directory contains balloon_fins and servo_90_test. Their names and location suggest earlier or specialized bench work, but no dated development history was supplied. They are recorded here as alternative sketches, not as firmware proven to be deployed. [S19, S20]
+The alternative four-angle sketch assigns channels to pins 3, 5, 6 and 9. The current Fin Lab sketch instead uses pins 3, 9, 5 and 6. The alternative sketch accepts a complete set of four requested angles between 0° and 180°, applies them and acknowledges the message. It neutralizes the outputs if no new valid command arrives within two seconds. Its 64-byte message buffer discards the remainder of an overlong line. [S19]
+The alternative sketch sends comma-separated sensor information every 100 milliseconds. Its acceleration smoothing gives each new observation 20% weight and retains 80% of the previous value. Its tilt interpretation assumes a different sensor mounting frame from the current firmware. It does not support the dashboard’s present mode selection, individual-channel bench control or camera-input protocol. [S19]
+The fixed-neutral test sketch attaches four servos to pins 3, 5, 6 and 9 and requests 90° on every channel. It continues holding those requests without running an interactive control sequence. It does not read the MPU or accept operator commands. It is useful as an isolated neutral-position check rather than a substitute for the main firmware. [S20]
+|Characteristic|Current active_fin_control|Alternative balloon_fins|servo_90_test|
+|Pin order|3, 9, 5, 6|3, 5, 6, 9|3, 5, 6, 9|
+|Control inputs|Mode selection, manual angle, centering, camera errors and echo checks|Four requested angles in one message|None|
+|Manual bounds|60°–120°|0°–180°|90° fixed|
+|Telemetry format|Labelled acceleration, rate, tilt and requested servo angles|Comma-separated sensor values|Startup message only|
+|Host timeout|Vision freshness at 500 ms; no general BENCH watchdog|Neutralize after 2000 ms|Not applicable|
+Uploading one of these alternative sketches while using the current dashboard would create a protocol mismatch. The browser can still render a model even when the board runs incompatible firmware, so an attractive screen is not proof of software-version compatibility.
+
+# Operating procedures for the current project
+These procedures describe how to use the implemented bench workflows. They also state the observations to record so that later reports can distinguish actual results from implementation intent. The current folder does not contain completed records for these procedures. [S01, S03, S07, S09]
+## Start the local dashboard
+1. Open firmware/active_fin_control/active_fin_control.ino in the Arduino toolchain, check the board selection and port, and upload the current sketch when preparing the hardware for this workflow.
+2. Hold the assembly still in the desired reference position during startup calibration. Read the serial startup messages if checking configuration, then close Serial Monitor before handing the port to Python.
+3. Ensure that the Python environment used by the bridge has the required serial-communication package, pySerial.
+4. Run the root Fin Lab launcher from the project folder or from PyCharm. It selects COM7. Use the bridge’s port-selection option when the actual device uses another port.
+5. Open http://127.0.0.1:8765/. Wait for complete MPU lines and check that the port label, roll and pitch change as expected when the stationary assembly is gently tilted.
+6. Record the sketch version, actual pin map, sensor mounting and observed response. Stop the bridge with Ctrl+C after the session.
+## Identify the four fins
+1. Stand the assembly upright with the MPU facing the operator. Confirm the Front/Back/Left/Right convention before saving any associations.
+2. Open Bench fin test. Enabling physical servos requests BENCH and centers all channels at 90°.
+3. Select one pin and press Wiggle. Watch the assembly rather than relying on its screen model. Identify exactly one moving fin.
+4. Select that observed fin in the interface. Check any replacement prompt before accepting an overwritten mapping.
+5. Repeat until all four pins are identified. If nothing moved, inspect signal wiring, suitable servo power and shared ground before repeating.
+6. Compare the discovered physical order with the firmware mixer table. A saved browser mapping alone does not correct a mismatch in onboard control.
+## Set visual calibration and verify the control direction
+1. Use the 60°–120° manual slider only after observing mechanical clearance. A numeric software bound does not prove that the physical linkage can use that entire interval.
+2. Set each preview neutral and reversal to match how the visible model should respond. Record any actual mechanical offset separately.
+3. If the firmware needs different neutral values, signs or mixing coefficients, make those changes in its arrays and re-upload through the ordinary development process. Those edits were not performed as part of this documentation task.
+4. Return to LIVE with the knowledge that automatic control resumes. Apply a small known tilt and observe the real fin pair and direction.
+5. Record left/right and front/back response signs, saturation behavior, centering and any oscillation. Do not call the loop verified until those observations exist.
+## Run the browser camera experiment
+1. Open Track Balloon and start the intended camera. Confirm the device selection and mirrored image convention.
+2. Use a single sky-blue target against a background with few competing blue areas. Observe the target ring and the center-offset line.
+3. Move the target right, left, above and below center and record the reported signs. Remember that the horizontal channel is labelled Roll position.
+4. Check /vision-status and the physical outputs if testing the command path. The camera marker alone does not establish successful serial delivery.
+5. Remove the target to check zero-error searching behavior, then stop the camera to check the end of camera control and the return to the MPU source.
+6. For a stale-input test, deliberately pause the sender in a controlled bench setup and record whether the fins request neutral after the 500 ms threshold. This remains a proposed physical check until observed.
+
+# Parameter reference
+The following values are taken from the current project files. They describe the implemented settings rather than a set of proven tuning recommendations. The source register identifies the project records behind these values. [S03, S05, S07–S13]
+|Subsystem|Parameter|Current value|
+|Bridge|Bind address and port|127.0.0.1:8765|
+|Bridge|Default serial port / baud|COM7 / 115200|
+|Bridge|Read / write timeout|0.25 s / 0.5 s|
+|Bridge|Normal acknowledgement wait|2.0 s|
+|Bridge|Serial record limit|4096 bytes|
+|Bridge|/servo request limit|1–256 bytes|
+|Firmware|Pins in channel order|D3, D9, D5, D6|
+|Firmware|Neutral / minimum / maximum|90° / 60° / 120° on each channel|
+|Firmware|Pitch contribution|Left positive; Right negative; Front and Back unaffected|
+|Firmware|Roll contribution|Front positive; Back negative; Left and Right unaffected|
+|Firmware|Control gain / filter time constant|1.0 / 0.5 s|
+|Firmware|Calibration|400 samples, 5 ms delay each, 1 s lead-in|
+|Firmware|Nominal update / print interval|10,000 μs / 250 ms|
+|Firmware|Acceptable gravity magnitude|Strictly greater than 0.8 g and less than 1.2 g|
+|Firmware|Delayed-update threshold|dt > 0.1 s|
+|Firmware|Vision freshness|Age < 500 ms|
+|Browser|Freshness threshold|1500 ms|
+|Browser|Gravity smoothing / pose transition|450 ms time constant / 70 ms blend|
+|Browser|Wiggle sequence|+6°, −6°, 0° relative to start; 500 ms waits|
+|Browser camera|Analysis width / horizontal FOV|At most 320 px / 70°|
+|Browser camera|VISION update interval|At least 100 ms between sends|
+|Browser camera|Camera startup timeout|30 s|
+|Desktop|Default camera / requested capture|Index 1 / 1280×720 / 30 FPS|
+|Desktop|Horizontal / vertical FOV|70° / 43°|
+|Desktop|Minimum area / circle radius|80 px² / 4 px|
+|Desktop|Smoothing / loss allowance|0.35 / 8 frames|
+|Desktop|Maximum position jump|320 px|
+|Desktop|Velocity blend / gate|0.32 new + 0.68 prior / magnitude <1800 px/s|
+|JPEG adapter|Maximum body / frame area|500,000 bytes / 1280×720 pixels|
+|JPEG adapter|Session retention / count|15 s / at most 4|
+At the exact gravity limits, the firmware uses strict comparisons, while the browser accepts both the 0.8 g and 1.2 g endpoints. The two-decimal acceleration precision in the telemetry also limits how finely the browser can reconstruct gravity. These are small implementation differences that can matter when diagnosing a threshold case. [S03, S09]
+
+# Verification completed for this report
+The documentation pass reviewed the local files and rendered the actual browser interface in headless Chrome. Six screenshots were captured: offline orientation view, bench view, side view, tracking tab, a synthetic target frame passed through the real browser detector, and the built-in angle demonstration. No uncaught page errors were recorded during that capture sequence. The synthetic scene is labelled wherever it is used. [V01]
+The earlier documentation review checked the syntax of all ten Python files and all five JavaScript files, including the generated display mesh. Those checks completed successfully. The file snapshot was recorded so that later changes can be identified. Syntax checks establish that the files can be parsed; they do not prove every runtime behavior or confirm that all optional packages are installed. [V02]
+The current firmware was read but not compiled, uploaded or exercised on a board during this documentation task. No COM port was opened and no physical servo command was sent. The report consequently does not invent response curves, measured noise, tracking precision, power draw, test-pass percentages or a completion percentage. Those measurements would require a defined test and an actual record.
+|Check|Result recorded here|Practical limit|
+|Source review|All functional application, bridge, firmware and desktop source files covered|File presence and code behavior do not prove physical execution.|
+|Browser rendering|Six screenshot states; no uncaught page errors in capture|Offline session and synthetic target; no live sensor or camera validation.|
+|Python / JavaScript syntax|All 10 Python and 5 JavaScript files passed the earlier syntax review|No Arduino compilation or hardware acceptance test.|
+|CAD display data|10 mesh parts and 34,777 triangles decoded|No dimensional, strength or manufacturing validation.|
+|Document quality|Word pagination and page images checked before delivery|Future edits can change page numbers and wrapping.|
+The report is a project record and an operating reference. Its figures and tables explain the implementation, its settings and the work still requiring evidence. The original CAD, software and dependency files remain in the project folder and are identified in the source register.
+
+# Known gaps and work that remains
+The first remaining task is physical identity and direction verification. The browser map and firmware assumptions must agree, and each sign must produce the intended physical response in the documented mounting frame. Gain 1.0 is an implemented setting, not evidence of adequate damping or stability. Fin travel, backlash, neutral positions and supply behavior should be measured on the actual assembly. [S03, S09]
+The second task is to make output state unambiguous. The current bench checkbox returns to LIVE rather than detaching or inhibiting servo output. Centering in LIVE also centers only until the automatic loop runs again. A future interface and protocol should explicitly distinguish manual control, automatic control, neutral hold and any true disarmed state if those states are needed. That is a proposed improvement; it is not present in the reviewed snapshot. [S03, S09]
+The third task is consistency between control signals and displays. The 3D pose comes from smoothed gravity, readout tilt comes from the firmware filter, simulated fin deflection comes from reported MPU errors, and physical vision control comes from a separate camera path. Showing the active source and actual commanded servo values would make experiments easier to interpret. [S03, S05–S07, S09]
+|Open item|Why it matters|Evidence that would close it|
+|Fin pin order and signs|An incorrect pair or sign changes the physical response|Recorded one-channel identification and small-tilt direction checks.|
+|Negative offset integer conversion|Current conversion is asymmetric around neutral|Corrected expression plus recorded output values around zero.|
+|Servo supply and linkage limits|Software angles do not establish current capacity or clearance|Part specifications and observed travel/current measurements.|
+|General BENCH disconnect behavior|Host loss can leave the last command held|Defined intended behavior and a controlled unplug test.|
+|Browser vision error reporting|Tracker can remain visible while HTTP commands fail|Displayed delivery status and forced-failure checks.|
+|Camera geometry|Configured FOV and image signs remain approximate|Intrinsic calibration and camera-to-vehicle mounting record.|
+|Detector robustness|Blue regions need not be balloons|Recorded trials across lighting and competing backgrounds.|
+|Desktop reset semantics|UI reset does not reset the worker tracker|A worker reset path and reacquisition observations.|
+|Data recording|Current feed retains latest state rather than an experiment log|Timestamped capture format and repeatable experiment records.|
+|Control validation|No response or stability results are stored|A defined bench test with measured inputs, outputs and acceptance criteria.|
+Further refinements can be prioritized once the bench behavior is recorded. Plausible work includes a common angle model, clearer yaw/roll terminology, actual command telemetry in the UI, explicit ownership when several tabs are open, stronger serial-line rejection and a single documented dependency setup. None should be represented as completed until it exists in the project.
+
+# Troubleshooting reference
+|Observed symptom|Likely checks from the current design|
+|Page opens but shows No IMU feed|If opened from disk, start the Python bridge and use the localhost address.|
+|COM7 cannot open|Close Serial Monitor or another serial owner; confirm the actual port; inspect the bridge terminal.|
+|Local server cannot start|Check whether port 8765 is already occupied; the script prints its bind error.|
+|Board never acknowledges a command|Confirm the current sketch is uploaded; alternative sketches use incompatible protocols.|
+|MPU readout becomes stale|Check bridge connection and sensor communication; stale screen state holds the last pose.|
+|Model remains upright despite motion|Check fresh complete acceleration fields, accepted gravity magnitude and first-sample reference.|
+|Roll/pitch signs look wrong|Recheck MPU mounting against +X left, +Y down, +Z front before changing signs.|
+|Wiggle moves a different fin|Record the actual association and reconcile wiring with the fixed firmware mixing order.|
+|Nothing moves during wiggle|Check suitable servo power, common ground, selected signal pin, compatible firmware and BENCH acknowledgement.|
+|Preview reverses but hardware does not|Reverse visual movement is a browser display option; firmware signs are separate.|
+|Fins move after bench is disabled|The command returns the board to LIVE; this is not a detached output state.|
+|Camera cannot start|Review permission, selected device, other camera users, localhost availability and startup message.|
+|Tracking selects the background|Browser accepts all qualifying blue pixels; isolate target or improve segmentation.|
+|Tracker marker moves but fins do not|Check bridge errors, /vision-status, current Arduino mode and actual serial delivery.|
+|Camera stop changes fin response|Ending the camera session restores the MPU source in LIVE.|
+|Desktop camera 1 fails|Choose the intended available index; the code does not silently choose camera 0.|
+|Desktop reset seems temporary|The current button resets the view state rather than the worker's tracker state.|
+These are diagnostic starting points derived from the implementation, not confirmed causes for a particular hardware fault. Record the exact message, active mode, uploaded sketch and last complete telemetry line when reporting a problem.
+
+# Suggested experiment record and handover notes
+A short record for each experiment would make the next project report substantially stronger. Start with the date, board and firmware snapshot, COM port, supply details, physical fin mapping, sensor mounting and camera configuration. Then record the requested input, expected behavior, observed behavior and any retained data or image. Avoid calling a result “working” without saying which behavior was observed.
+|Record field|What to write|
+|Experiment identity|Date, operator, objective and source snapshot or hash.|
+|Physical configuration|Board, servos, power supply, pin map, linkage and MPU orientation.|
+|Software configuration|Sketch, Python environment, browser, active mode, gain and mixing signs.|
+|Input|Applied tilt, manual command, target displacement or deliberate failure condition.|
+|Observation|Actual fin direction/angle, telemetry, timing, camera status and messages.|
+|Acceptance basis|A defined expected response with a measurable condition where practical.|
+|Evidence location|Saved data, screenshot, photograph or video from the actual experiment.|
+|Disposition|Accepted observation, unresolved difference or a specific next check.|
+For handover, keep the current firmware sketch, the readable browser and bridge sources, the original STEP file and the desktop tracker together. Preserve the distinction between a browser-local calibration and firmware configuration. If the app is opened through a different origin, explicitly check whether the saved fin associations are still available.
+The implementation is now documented from architecture down to parameter and command level. The next useful evidence is a set of repeatable bench observations tied to this source snapshot. Until those exist, the report's status statements remain bounded by file review, syntax checks and the labelled visual captures.

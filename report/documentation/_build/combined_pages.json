@@ -1,0 +1,440 @@
+[
+  {
+    "page": 1,
+    "characters": 748,
+    "start": "Tracking project report  |  1  / Interceptor Design Material   / Fin concepts, motor geometry, nozzle layout and thrust profile  / This opening section groups the sup",
+    "end": "ometry and calculated mass  / \u2022 Two-stage nozzle sizing and contour geometry  / \u2022 Thrust-time profile  /  "
+  },
+  {
+    "page": 2,
+    "characters": 393,
+    "start": "Tracking project report  |  2  / Fin shape comparison  / The comparison shows how common fin planforms trade manufacturing simplicity against aerodynamic efficiency",
+    "end": "drag reduction and pressure-center control.  /   / Figure 1. Comparison of six common fin planforms.  /   / "
+  },
+  {
+    "page": 3,
+    "characters": 448,
+    "start": "Tracking project report  |  3  / Low drag fin proportions  / The diagram defines a tapered, swept fin using root chord, tip chord, span, average chord and thickness",
+    "end": "ity still require separate checks.   /   / Figure 2. Low-drag fin geometry and reference dimensions.  /   / "
+  },
+  {
+    "page": 4,
+    "characters": 388,
+    "start": "Tracking project report  |  4  / Motor grain arrangement  / The motor concept uses three star-port grains: boost and sustain grains in the first stage, followed by ",
+    "end": " shown as  / case-bonded and inhibited.  /   / Figure 3. Grain configuration and geometry definitions.  /   / "
+  },
+  {
+    "page": 5,
+    "characters": 389,
+    "start": "Tracking project report  |  5  / Grain sections and dimensions  / Transverse views show the star-port geometry inside each case. Longitudinal views show the grain l",
+    "end": "size, web  / thickness and overall scale.  /   / Figure 4. Transverse and longitudinal grain sections.  /   / "
+  },
+  {
+    "page": 6,
+    "characters": 396,
+    "start": "Tracking project report  |  6  / Calculated grain summary  / The calculated summary brings the three grains into one comparison. It records outer diameter, length, ",
+    "end": "kg under the stated density assumption.  /   / Figure 5. Calculated grain geometry and mass summary.  /   / "
+  },
+  {
+    "page": 7,
+    "characters": 360,
+    "start": "Tracking project report  |  7  / Nozzle sizing basis  / The nozzle calculation begins with required thrust, chamber pressure and a delivered thrust coefficient. Tho",
+    "end": "he exit diameter for each  / stage.  /   / Figure 6. Throat and exit sizing for the two nozzle stages.  /   / "
+  },
+  {
+    "page": 8,
+    "characters": 389,
+    "start": "Tracking project report  |  8  / Nozzle contour lengths  / The converging and diverging sections are represented as conical segments. Chamber radius, throat radius ",
+    "end": "roat area check for the first stage.  /   / Figure 7. Convergence, divergence and chamber relations.  /   / "
+  },
+  {
+    "page": 9,
+    "characters": 353,
+    "start": "Tracking project report  |  9  / Nozzle results summary  / The summary table consolidates the assumed thrust and chamber pressure with the resulting throat, exit, c",
+    "end": "er the assumptions shown in the  / calculations.  /   / Figure 8. Key nozzle dimensions and equations.  /   / "
+  },
+  {
+    "page": 10,
+    "characters": 381,
+    "start": "Tracking project report  |  10  / Two stage nozzle profiles  / The profile drawing compares the two conical nozzle layouts on common radius and axial -distance axes",
+    "end": " ratio of 10 in  / the supplied design material.  /   / Figure 9. Stage 1 and Stage 2 nozzle profiles.  /   / "
+  },
+  {
+    "page": 11,
+    "characters": 367,
+    "start": "Tracking project report  |  11  / Thrust time profile  / The plotted profile separates the sequence into boost, sustain, coast and terminal phases. The initial high",
+    "end": "ar the end of the displayed  / timeline.  /   / Figure 10. Thrust against time for the staged profile.  /   / "
+  },
+  {
+    "page": 12,
+    "characters": 1060,
+    "start": "Tracking project report  |  12  / Ships Tanks Jets and Rocket Project  / Report  / Recorded tracking results and rocket prototype overview  / 26 November 2026  / Purpose ",
+    "end": " and evidence limits  / \u2022 Rocket project: concept images, prototype photographs and current status   /  "
+  },
+  {
+    "page": 13,
+    "characters": 1124,
+    "start": "Tracking project report  |  13  / How to read the results  / A detection box marks an image region assigned to an object. A mask is a colored region intended to fol",
+    "end": "older contains annotated videos, extracted screenshots, image grids and rocket project pictures.   /  "
+  },
+  {
+    "page": 14,
+    "characters": 652,
+    "start": "Tracking project report  |  14  / Ships  / Overview and visible output  / The ship recording shows vessels at sea, including overlapping vessels at different distance",
+    "end": "ping boxes make it difficult to  / infer the number of distinct vessels from the rectangles alone.  /   / "
+  },
+  {
+    "page": 15,
+    "characters": 416,
+    "start": "Tracking project report  |  15  / Ship detection examples  /   / Figure 2. Boxed output at approximately 11.6 seconds. A large rectangle spans the central vessels.   / ",
+    "end": "essel in the image. A rectangle can include water or  / more than one object when vessels overlap.  /   / "
+  },
+  {
+    "page": 16,
+    "characters": 518,
+    "start": "Tracking project report  |  16  / Ship segmentation examples  /   / Figure 4. Segmented output at approximately 6.9 seconds. Green overlays follow visible ship shapes",
+    "end": "hapes or include background.  / It is not a separate identification of the deck or superstructure.  /   / "
+  },
+  {
+    "page": 17,
+    "characters": 584,
+    "start": "Tracking project report  |  17  / Ship results in context  /   / Figure 6. Segmented output at approximately 16.2 seconds, with a large vessel and smaller neighboring",
+    "end": "ve example and  / is a useful reminder that the output is not uniformly reliable across the clip.   /   / "
+  },
+  {
+    "page": 18,
+    "characters": 927,
+    "start": "Tracking project report  |  18  / Ship validation and interpretation  / At epoch 43, the recorded ship detector validation results report precision 0.98406, recall ",
+    "end": "mask-quality score. The  / model training results and visual examples answer different questions.   /   / "
+  },
+  {
+    "page": 19,
+    "characters": 259,
+    "start": "Tracking project report  |  19  / Ship detection grid  / Frames are arranged from left to right and top to bottom. Times are approximate positions in the annotated ",
+    "end": " video.   /   / 25 sampled frames from the boxed ship output. Red rectangles mark detected regions.   /   / "
+  },
+  {
+    "page": 20,
+    "characters": 302,
+    "start": "Tracking project report  |  20  / Ship segmentation grid  / Frames are arranged from left to right and top to bottom. Times are approximate positions in the annotat",
+    "end": " the segmented ship output. Green marks show masks and black rectangles show  / detection prompts.  /   / "
+  },
+  {
+    "page": 21,
+    "characters": 604,
+    "start": "Tracking project report  |  21  / Tanks  / Whole vehicle and turret output  / The tank recording uses a green outline around the vehicle and a red region around the t",
+    "end": "line. The example demonstrates a visible  / output, not a measurement of turret position accuracy.  /   / "
+  },
+  {
+    "page": 22,
+    "characters": 442,
+    "start": "Tracking project report  |  22  / Tank examples in motion  /   / Figure 9. Tank output at approximately 59.4 seconds. The full vehicle and turret are marked in a fron",
+    "end": "camera angle. Some background is included in each box,  / as expected for rectangular annotations.  /   / "
+  },
+  {
+    "page": 23,
+    "characters": 678,
+    "start": "Tracking project report  |  23  / Tank output in dust  /   / Figure 11. Tank output at approximately 237.4 seconds. Both boxes are present while dust partly obscures ",
+    "end": "e-vehicle and turret views; they should not be taken as evidence that both are  / always detected.  /   / "
+  },
+  {
+    "page": 24,
+    "characters": 696,
+    "start": "Tracking project report  |  24  / A further tank view  /   / Figure 12. Tank output at approximately 356.2 seconds. The green vehicle boundary and red turret region a",
+    "end": "e displayed recording is the practical evidence of what that arrangement produced in this  / clip.  /   / "
+  },
+  {
+    "page": 25,
+    "characters": 839,
+    "start": "Tracking project report  |  25  / Turret validation and limitations  / At epoch 142, the recorded turret model validation results report precision 0.89575, recall 0",
+    "end": "issed turret detections, incorrect boxes or identity changes was found in the  / reviewed outputs.  /   / "
+  },
+  {
+    "page": 26,
+    "characters": 282,
+    "start": "Tracking project report  |  26  / Tank detection grid  / Frames are arranged from left to right and top to bottom. Times are approximate positions in the annotated ",
+    "end": " frames from the tank output. Green marks the vehicle and red marks the turret where displayed.   /   / "
+  },
+  {
+    "page": 27,
+    "characters": 564,
+    "start": "Tracking project report  |  27  / Jets  / Aircraft output  / The aircraft recording contains air-show footage and other aircraft scenes. Green boxes mark aircraft det",
+    "end": " detection. Aircraft model, identity and operational role are not established by the  / box label.  /   / "
+  },
+  {
+    "page": 28,
+    "characters": 442,
+    "start": "Tracking project report  |  28  / Aircraft in flight  /   / Figure 15. Aircraft output at approximately 9.3 seconds, with one aircraft against a clear sky.   /   / Figure",
+    "end": "screenshots illustrate the overlay in  / two views; they do not measure frame-by-frame continuity.  /   / "
+  },
+  {
+    "page": 29,
+    "characters": 476,
+    "start": "Tracking project report  |  29  / Aircraft near the ground  /   / Figure 17. Aircraft output at approximately 55.9 seconds. An aircraft is boxed near the runway.   /   / ",
+    "end": "ackground. A visible  / rectangle alone does not establish performance under all such conditions.   /   / "
+  },
+  {
+    "page": 30,
+    "characters": 469,
+    "start": "Tracking project report  |  30  / Multiple aircraft  /   / Figure 19. Aircraft output at approximately 83.8 seconds. Several aircraft are visible in formation.   /   / Fi",
+    "end": " not prove that every  / aircraft was detected in every frame or that identities remained stable.   /   / "
+  },
+  {
+    "page": 31,
+    "characters": 769,
+    "start": "Tracking project report  |  31  / Aircraft results and overall conclusion  / The project uses an aircraft detector and a video tracking workflow. The reviewed outpu",
+    "end": " specific to the ship and turret models and do not  / replace a labeled evaluation of these videos.  /  "
+  },
+  {
+    "page": 32,
+    "characters": 270,
+    "start": "Tracking project report  |  32  / Aircraft detection grid  / Frames are arranged from left to right and top to bottom. Times are approximate positions in the annota",
+    "end": "   /   / 25 sampled frames from the aircraft output. Green rectangles show the aircraft detections.   /   / "
+  },
+  {
+    "page": 33,
+    "characters": 552,
+    "start": "Tracking project report  |  33  / Rocket project  / Concept and current status  / The rocket project is represented by concept renders and photographs of a partially ",
+    "end": "stration, not evidence of a completed system or  / a flight test. The project remains in progress.  /   / "
+  },
+  {
+    "page": 34,
+    "characters": 343,
+    "start": "Tracking project report  |  34  / Alternative concept views  /   / Figure 22. Additional concept view.  /   / Figure 23. Extended model view.  / These views give an additio",
+    "end": "n images;  / the images do not establish that every illustrated feature has been built or tested.   /   / "
+  },
+  {
+    "page": 35,
+    "characters": 410,
+    "start": "Tracking project report  |  35  / Prototype photographs  / The photographs provide a record of the physical model. The open upper area makes the incomplete assembly",
+    "end": "te stage. A photograph alone cannot verify the condition or  / operation of the internal hardware.  /   / "
+  },
+  {
+    "page": 36,
+    "characters": 324,
+    "start": "Tracking project report  |  36  / Additional model views  /   / Figure 25. Another view of the prototype.  /   / Figure 26. Photograph showing the model in another config",
+    "end": "rk in progress. The photographs do not include dates or a test  / record establishing performance.  /   / "
+  },
+  {
+    "page": 37,
+    "characters": 583,
+    "start": "Tracking project report  |  37  / Prototype detail and evidence  /   / Figure 27. Close view of the prototype.  / The concept render and photographs show different stag",
+    "end": "ed in the supplied rocket image folder. A  / recorded simulation result was not available for review. / "
+  },
+  {
+    "page": 38,
+    "characters": 591,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 38  / Fin Lab  / Detailed project report   / Four-fin assembly, live orientation and balloon tracking  /   / The current as",
+    "end": "nthetic illustrations are labelled. Local project records are identified in the source register.  /   / "
+  },
+  {
+    "page": 39,
+    "characters": 3726,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 39  / Contents  / 1. Project status and scope .......................................................................",
+    "end": ".............................................................................................. 72  /  "
+  },
+  {
+    "page": 40,
+    "characters": 2673,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 40  / 1. Project status and scope  / Fin Lab now has the main software pieces needed to inspect a four-fin assembly, ",
+    "end": "6 display  / A separate analysis application; it does  / not send servo commands in the reviewed  / code. "
+  },
+  {
+    "page": 41,
+    "characters": 1538,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 41  /   / The most complete way to read the project is as a bench development platform with  / implemented control path",
+    "end": "e also  / contains an optional JPEG endpoint that reuses those desktop analysis classes. The current  / "
+  },
+  {
+    "page": 42,
+    "characters": 1578,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 42  / browser tracker performs its own JavaScript pixel scan and does not call that endpoint. These  / implementation",
+    "end": "nt board port. If the device  / uses another port, select it through the bridge\u2019s port option. [S21]  / "
+  },
+  {
+    "page": 43,
+    "characters": 2331,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 43  / Location Purpose How it is used  / run_fin_lab.py Convenience launcher Starts the COM7 bridge.  / app/ Browser ap",
+    "end": "2 as the  / preprocessor and Autodesk Translation Framework v15.17.0.0 as the originating system. Its "
+  },
+  {
+    "page": 44,
+    "characters": 1753,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 44  / declared schema is AUTOMOTIVE_DESIGN, associated with the AP214 family. These are file- / header facts; the tim",
+    "end": "DME  / explicitly notes that real linkage travel can differ. A degree of servo-command change should  / "
+  },
+  {
+    "page": 45,
+    "characters": 1407,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 45  / therefore not be treated as a measured degree of aerodynamic blade rotation. The source also  / does not provid",
+    "end": "irmware's assumed physical fin Pitch coefficient Roll coefficient  / 1 D3 Left +1 0  / 2 D9 Front 0 +1  / "
+  },
+  {
+    "page": 46,
+    "characters": 1778,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 46  / Current  / channel  / Signal  / pin  / Firmware's assumed physical fin Pitch coefficient Roll coefficient  / 3 D5 Right",
+    "end": "r applies the mapping [x, y, z]MPU \u2192 [\u2212y, x, z]model before computing orientation.  / [S01, S06, S09] "
+  },
+  {
+    "page": 47,
+    "characters": 1840,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 47  /   / Figure 5. Fin names and the confirmed mounting convention used by the current code. The front is the  / opera",
+    "end": "the  / MPU and writes register settings for gyro range, accelerometer range and the digital low-pass  / "
+  },
+  {
+    "page": 48,
+    "characters": 2631,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 48  / filter. Failure to configure the sensor enters a centered halt loop that prints a diagnostic and  / repeatedly ",
+    "end": "val,  / the acceleration observation contributes approximately 1.96% of the correction step; the rest "
+  },
+  {
+    "page": 49,
+    "characters": 1827,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 49  / retains the orientation carried forward using angular rate. Roll differences are handled across the  / \u00b1180\u00b0 bo",
+    "end": "red  / gain and the direction assigned to that fin. This contribution is added to its neutral angle,  / "
+  },
+  {
+    "page": 50,
+    "characters": 1766,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 50  / converted to a whole-degree command and limited to its permitted range. At the current gain, a  / 15\u00b0 pitch err",
+    "end": "ns  / through that path when output was enabled. The interface's \u201cPhysical output off\u201d status should  / "
+  },
+  {
+    "page": 51,
+    "characters": 3036,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 51  / therefore be read as manual bench output being disabled, rather than a promise that no physical  / servo moveme",
+    "end": "can be downloaded through the page. Requests are checked against the  / expected local address. [S07] "
+  },
+  {
+    "page": 52,
+    "characters": 2807,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 52  / Only the bridge should own COM7 during this workflow. The README instructs the operator  / to close Arduino Ser",
+    "end": "les  / and CAD mesh.  / /imu Read Stream waiting, mpu and serial-fault  / events using text/event-stream. "
+  },
+  {
+    "page": 53,
+    "characters": 1809,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 53  / Local service Access type Purpose  / /bench-info Read Return acknowledgement support and the  / selected port; no",
+    "end": "nt.  / End the camera  / session  / Clears camera selection LIVE mode returns to the MPU error  / source.  /  "
+  },
+  {
+    "page": 54,
+    "characters": 1562,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 54  / The bridge validates SET channels from 1 to 4 and integer angles from 60 to 120. The echo and  / vision fields ",
+    "end": "ments and the manual calibration  / section. Physical output is unavailable in this offline capture.  / "
+  },
+  {
+    "page": 55,
+    "characters": 3310,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 55  / Wiggle tests only the selected channel. It requests the starting command plus 6\u00b0, then minus 6\u00b0,  / then the or",
+    "end": "450 ms time constant and caps the elapsed interval used for  / a resumed update at 500 ms. [S03, S06] "
+  },
+  {
+    "page": 56,
+    "characters": 2554,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 56  / The first acceptable gravity observation establishes the browser\u2019s upright reference. The renderer  / computes ",
+    "end": " intensity G \u2265 65  / Red intensity R \u2264 175  / Blue dominance B \u2265 1.35 \u00d7 R  / Green dominance G \u2265 1.12 \u00d7 R "
+  },
+  {
+    "page": 57,
+    "characters": 1519,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 57  / Browser pixel condition Requirement  / Detection size At least 20 qualifying pixels in the analysis frame  /   / Th",
+    "end": "  / upward from that center. A target to the right of the mirrored image gives a positive horizontal  / "
+  },
+  {
+    "page": 58,
+    "characters": 1794,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 58  / error; a target above center gives a positive pitch error. Horizontal field of view is configured as  / 70\u00b0. Th",
+    "end": "uld  / give +21.0\u00b0. Treat the demo as an illustration rather than a numerical acceptance test. [S05]  / "
+  },
+  {
+    "page": 59,
+    "characters": 1693,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 59  /   / Figure 11. The built-in simulated angle dialog. Its fixed example values use yaw terminology, while the liv",
+    "end": " / then examines external contours, rejects areas below 80 pixels and enclosing-circle radii below 4  / "
+  },
+  {
+    "page": 60,
+    "characters": 2570,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 60  / pixels, and selects the largest remaining contour by area. A minimum enclosing circle supplies  / the raw cente",
+    "end": "s a  / quality threshold of 0.01, a four-pixel minimum separation and a seven-pixel feature block. On "
+  },
+  {
+    "page": 61,
+    "characters": 3315,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 61  / the next frame, optical flow follows those features through a 21-by-21 search window using a  / multiscale imag",
+    "end": "ytes.  / The analysis adapter accepts a lowercase hexadecimal-and-hyphen session string matching a 36-"
+  },
+  {
+    "page": 62,
+    "characters": 2685,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 62  / character pattern, decodes the frame with OpenCV and rejects frames whose pixel area exceeds  / 1280\u00d7720. The s",
+    "end": "tion, rate,  / tilt and requested servo  / angles  / Comma-separated sensor  / values  / Startup message only "
+  },
+  {
+    "page": 63,
+    "characters": 2300,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 63  / Characteristic Current  / active_fin_control  / Alternative balloon_fins servo_90_test  / Host timeout Vision fresh",
+    "end": "ggle. Watch the assembly rather than relying on its screen model.  / Identify exactly one moving fin. "
+  },
+  {
+    "page": 64,
+    "characters": 2618,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 64  / 4. Select that observed fin in the interface. Check any replacement prompt before accepting an  / overwritten m",
+    "end": "tions. The source register identifies the  / project records behind these values. [S03, S05, S07\u2013S13] "
+  },
+  {
+    "page": 65,
+    "characters": 1434,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 65  / Subsystem Parameter Current value  / Bridge Bind address and port 127.0.0.1:8765  / Bridge Default serial port / ",
+    "end": "Camera startup timeout 30 s  / Desktop Default camera / requested capture Index 1 / 1280\u00d7720 / 30 FPS "
+  },
+  {
+    "page": 66,
+    "characters": 2343,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 66  / Subsystem Parameter Current value  / Desktop Horizontal / vertical FOV 70\u00b0 / 43\u00b0  / Desktop Minimum area / circle",
+    "end": "nd desktop source files  / covered  / File presence and code behavior do not  / prove physical execution. "
+  },
+  {
+    "page": 67,
+    "characters": 2637,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 67  / Check Result recorded here Practical limit  / Browser rendering Six screenshot states; no uncaught page  / errors",
+    "end": "rsion is asymmetric  / around neutral  / Corrected expression plus recorded output  / values around zero. "
+  },
+  {
+    "page": 68,
+    "characters": 2147,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 68  / Open item Why it matters Evidence that would close it  / Servo supply and  / linkage limits  / Software angles do n",
+    "end": " / command  / Confirm the current sketch is uploaded; alternative sketches use  / incompatible protocols. "
+  },
+  {
+    "page": 69,
+    "characters": 2134,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 69  / Observed symptom Likely checks from the current design  / MPU readout becomes stale Check bridge connection and",
+    "end": "stronger.  / Start with the date, board and firmware snapshot, COM port, supply details, physical fin "
+  },
+  {
+    "page": 70,
+    "characters": 2281,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 70  / mapping, sensor mounting and camera configuration. Then record the requested input, expected  / behavior, obser",
+    "end": "he calculation that combines short-term angular-rate changes with slower gravity- / based correction. "
+  },
+  {
+    "page": 71,
+    "characters": 1423,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 71  / Term Meaning in this project  / Neutral The reference servo request, currently 90\u00b0. Physical blade alignment st",
+    "end": "he two onboard control modes: automatic error-based mixing and individual manual  / output control.  /  "
+  },
+  {
+    "page": 72,
+    "characters": 1548,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 72  / Source register  / References identify the local project records reviewed for this report. File names are provi",
+    "end": "le calculations  / S16 X Balloon_tracking/main_window.py Desktop controls and annotated visualization "
+  },
+  {
+    "page": 73,
+    "characters": 1123,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 73  / Referen / ce  / Project record Coverage  / S17 X Balloon_tracking/main.py Desktop application entry point  / S18 X Ba",
+    "end": "pload, Arduino compilation or  / physical control test was performed as part of report preparation.  /  "
+  }
+]

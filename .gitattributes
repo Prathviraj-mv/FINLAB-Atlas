@@ -1,0 +1,11 @@
+# Avoid large generated diffs and preserve the original CAD and document bytes.
+*.step binary
+*.docx binary
+*.pdf binary
+*.png binary
+*.zip binary
+*.cmd text eol=crlf
+tracking/app/cad-model.js -diff linguist-generated=true
+report/documentation/_build/*.json linguist-generated=true
+report/documentation/_build/explanatory_content.txt linguist-generated=true
+report/organization_*.json linguist-generated=true

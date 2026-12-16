@@ -1,0 +1,31 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.survey-env/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDEs, OS metadata and temporary Office files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+
+# Local dependencies, logs and credentials
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12

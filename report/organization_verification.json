@@ -1,0 +1,53 @@
+{
+  "moved_files_present": 353,
+  "missing_files": [],
+  "path_support_files_updated": [
+    "report\\documentation\\_build\\audit_report.py",
+    "report\\documentation\\_build\\build_explanatory.py",
+    "report\\documentation\\_build\\build_report.py",
+    "report\\documentation\\_build\\capture.cjs",
+    "report\\documentation\\_build\\merge_once.ps1",
+    "report\\documentation\\_build\\refine_merge.ps1",
+    "report\\documentation\\_build\\render_explanatory.ps1",
+    "report\\documentation\\_build\\render_word.ps1"
+  ],
+  "unchanged_word_documents": [
+    "report\\documentation\\Fin_Lab_Detailed_Project_Report.docx",
+    "report\\documentation\\_build\\fin_merge_source.docx",
+    "report\\combine\\combines.docx",
+    "report\\combine\\Complete Project Report.docx",
+    "report\\combine\\Fin_Lab_Detailed_Project_Report.docx"
+  ],
+  "tracking_sources_unchanged": true,
+  "source_manifest_verified": 23,
+  "python_files_parsed": 19,
+  "launcher_targets_checked": [
+    "tracking\\run_fin_lab.py",
+    "tracking\\bridge\\read_mpu_com7.py"
+  ],
+  "offline_asset_links_checked": [
+    "./styles.css",
+    "./cad-model.js",
+    "./scene.js",
+    "./telemetry.js",
+    "./balloon-view.js",
+    "./app.js",
+    "../firmware/active_fin_control/active_fin_control.ino"
+  ],
+  "http_get_paths_checked": [
+    "/",
+    "/index.html",
+    "/app.js",
+    "/balloon-view.js",
+    "/cad-model.js",
+    "/scene.js",
+    "/telemetry.js",
+    "/styles.css",
+    "/firmware/active_fin_control/active_fin_control.ino",
+    "/bench-info"
+  ],
+  "handler_checks_used_network": false,
+  "desktop_local_import_paths_checked": true,
+  "report_builder_paths_checked": true,
+  "serial_hardware_opened": false
+}

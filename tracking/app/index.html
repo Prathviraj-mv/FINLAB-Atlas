@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fin Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./cad-model.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./telemetry.js"></script>
+  <script defer src="./balloon-tracking.js"></script>
+  <script defer src="./balloon-view.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="mode-tabs" role="tablist" aria-label="Operating mode">
+      <button type="button" id="live-mode" role="tab" aria-selected="true" aria-controls="live-panel">Live orientation</button>
+      <button type="button" id="bench-mode" role="tab" aria-selected="false" aria-controls="bench-panel">Bench fin test</button>
+      <button type="button" id="track-mode" role="tab" aria-selected="false" aria-controls="track-panel">Track Balloon</button>
+    </nav>
+    <div class="workbench">
+      <section class="viewer" aria-label="Live four-fin rocket model">
+        <div class="camera" role="group" aria-label="Viewer controls">
+          <span class="viewport-label">Assembly</span>
+          <button type="button" id="view-front">Front</button>
+          <button type="button" id="view-side">Side</button>
+          <button type="button" id="view-reset">Reset</button>
+          <button type="button" id="view-edges" aria-pressed="true">Edges</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <canvas id="scene" tabindex="0" aria-label="3D four-fin assembly. Drag to orbit and scroll to zoom."></canvas>
+        <div class="scene-message" id="scene-message" hidden></div>
+        <p>Drag / arrow keys to orbit <span>Scroll / + − to zoom</span></p>
+      </section>
+      <section class="viewer camera-viewer" id="track-panel" role="tabpanel" aria-labelledby="track-mode" hidden>
+        <div class="camera">
+          <span class="viewport-label">Camera feed</span>
+          <select id="camera-device" aria-label="Camera" hidden></select>
+          <button type="button" id="camera-toggle">Start camera</button>
+        </div>
+        <div class="tracking-panes">
+          <section class="tracking-pane" aria-label="Camera and blue detection">
+            <h2>Camera and detection</h2>
+            <div class="camera-preview">
+              <video id="balloon-video" autoplay muted playsinline aria-label="Live camera feed"></video>
+              <canvas id="balloon-overlay" aria-hidden="true"></canvas>
+              <p id="camera-status" role="status">Start the camera to view the feed.</p>
+            </div>
+          </section>
+          <section class="tracking-pane" aria-label="Offset visualization">
+            <h2>Offset visualization</h2>
+            <canvas id="balloon-offset" width="480" height="360" aria-hidden="true"></canvas>
+            <div class="angle-readouts" aria-label="Estimated camera angles">
+              <div><span>Roll position</span><strong id="balloon-yaw">—</strong></div>
+              <div><span>Pitch position</span><strong id="balloon-pitch">—</strong></div>
+            </div>
+          </section>
+        </div>
+      </section>
+      <aside class="side-panel">
+        <section class="panel tracking-status" id="tracking-status-panel" aria-labelledby="tracking-status-title" hidden>
+          <h2 id="tracking-status-title">Tracking status</h2>
+          <p id="balloon-readout" class="status" role="status">Camera stopped</p>
+          <p id="balloon-output" class="status" role="status">Pitch/roll output paused</p>
+        </section>
+        <section class="panel telemetry-panel" id="live-panel" role="tabpanel" aria-labelledby="live-mode">
+          <div class="connection" id="connection"><span></span><b id="connection-text">Connecting</b></div>
+          <div class="readings">
+            <div><span>Roll</span><strong id="roll">—</strong></div>
+            <div><span>Pitch</span><strong id="pitch">—</strong></div>
+            <div><span>Yaw</span><strong>—</strong></div>
+          </div>
+          <div class="serial-box"><header><strong id="serial-label">COM7</strong><span>Direct serial</span></header><pre id="serial-line" aria-labelledby="serial-label">Waiting for live data.</pre></div>
+          <p id="live-status" class="status" role="status"></p>
+          <p id="sim-fin-angles" class="status">Simulated fins · Waiting for pitch and roll</p>
+          <p id="board-echo" class="status">Waiting for Arduino tilt echo</p>
+          <a class="open-live" id="open-live" href="http://127.0.0.1:8765/" hidden>Open live view</a>
+        </section>
+        <section class="panel" id="bench-panel" role="tabpanel" aria-labelledby="bench-mode" hidden>
+          <div class="panel-title"><h2>Find a fin</h2><output id="map-count" aria-label="Saved assignments"></output></div>
+          <p class="quiet">Stand the model upright with the MPU board facing you. The fin nearest you is <b>Front</b>.</p>
+          <label class="power"><input type="checkbox" id="bench-enable"> Enable physical servos</label>
+          <p class="power-note">Enabling centers all four servos at 90°.</p>
+          <div class="channel-grid" id="channel-grid" role="group" aria-label="Arduino pins and saved fins"></div>
+          <button type="button" id="jog" class="primary-action">Wiggle D3</button>
+          <p id="bench-status" class="status" role="status">Enable physical servos to test the selected pin.</p>
+          <section id="observation" class="mapping-card" hidden>
+            <h3 id="observe-title">Which fin moved?</h3>
+            <div class="fin-grid" id="fin-grid" role="group" aria-labelledby="observe-title"><span class="end-view" aria-hidden="true">●</span></div>
+            <button id="no-motion" class="text-action" type="button">Nothing moved</button>
+            <div id="replace-pair" hidden><p id="replace-message"></p><div class="command-actions"><button id="confirm-pair" type="button">Replace mapping</button><button id="cancel-pair" type="button">Go back</button></div></div>
+          </section>
+          <details class="command-card">
+            <summary>Manual angle &amp; calibration</summary>
+            <div class="command-head"><span id="active-channel">Channel 1 · pin 3</span><output id="angle-readout">90°</output></div>
+            <label for="servo-angle">Commanded servo angle</label>
+            <input type="range" id="servo-angle" min="60" max="120" step="1" value="90">
+            <div class="range-label"><span>60°</span><span>90°</span><span>120°</span></div>
+            <p class="quiet" id="active-fin"></p>
+            <div class="fin-setup"><label for="neutral">Neutral</label><input id="neutral" type="number" min="60" max="120" step="1" value="90"><label class="reverse"><input type="checkbox" id="reverse"> Reverse visual movement</label></div>
+            <button type="button" id="center" class="text-action">Center all at 90°</button>
+            <button type="button" id="forget-pin" class="text-action" hidden></button>
+          </details>
+          <a class="sketch-link" href="../firmware/active_fin_control/active_fin_control.ino" download>Arduino Uno sketch ↓</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

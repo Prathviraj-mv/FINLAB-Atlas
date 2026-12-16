@@ -1,0 +1,163 @@
+[
+  {
+    "id": "S01",
+    "path": "README.md",
+    "bytes": 4375,
+    "lines": 42,
+    "sha256": "6f05e633378aa9856e4d889e9d5fa5cbec3864d2052569be038f95c6f4304d3c"
+  },
+  {
+    "id": "S02",
+    "path": "app/index.html",
+    "bytes": 7929,
+    "lines": 117,
+    "sha256": "4533f82f596bdfa9da46c77ad6cf485510ae4f0242a8aebc65bb67e93bc9ba76"
+  },
+  {
+    "id": "S03",
+    "path": "app/app.js",
+    "bytes": 22516,
+    "lines": 517,
+    "sha256": "84b75eed0035e8ec4275d44d473cbeb97a9781270f958ea6dc46429efb656042"
+  },
+  {
+    "id": "S04",
+    "path": "app/scene.js",
+    "bytes": 17233,
+    "lines": 400,
+    "sha256": "4d60ec2f9b3f430d6203cabaf27568f5a5d75c4fc90a9ff8ef416fdcddce78ad"
+  },
+  {
+    "id": "S05",
+    "path": "app/balloon-view.js",
+    "bytes": 6602,
+    "lines": 167,
+    "sha256": "44f2ab6581581d037c46541331769a109e157ceb8465473337e87f8f7d11876d"
+  },
+  {
+    "id": "S06",
+    "path": "app/telemetry.js",
+    "bytes": 1785,
+    "lines": 57,
+    "sha256": "da59058d6b01367e7ea77b102be2c986679a170910a7011a00791fcb6888849a"
+  },
+  {
+    "id": "S07",
+    "path": "bridge/read_mpu_com7.py",
+    "bytes": 14992,
+    "lines": 367,
+    "sha256": "f01e63966059c7705eb11719d07e439226b8214cba0b00c9b4cea73495c9236b"
+  },
+  {
+    "id": "S08",
+    "path": "bridge/balloon_preview.py",
+    "bytes": 2357,
+    "lines": 57,
+    "sha256": "99fa01ac8ffecb880438adaa823a5aaea6421264a32798610586b63a654b7eca"
+  },
+  {
+    "id": "S09",
+    "path": "firmware/active_fin_control/active_fin_control.ino",
+    "bytes": 10311,
+    "lines": 300,
+    "sha256": "5398fa953aec9e75f03dd872d9ad130930a09e19f9621b13f9c071bf40c5613f"
+  },
+  {
+    "id": "S10",
+    "path": "X Balloon_tracking/config.py",
+    "bytes": 695,
+    "lines": 26,
+    "sha256": "8c4c9a939c8192e93b8618f3bb8f44e6c3ee13236b42f0415a9d0db11db1ce01"
+  },
+  {
+    "id": "S11",
+    "path": "X Balloon_tracking/balloon_detector.py",
+    "bytes": 2180,
+    "lines": 52,
+    "sha256": "25223669fe24d5bc196a6aa109bd940ab4cb76dcac17c2908ec7e4e529d68932"
+  },
+  {
+    "id": "S12",
+    "path": "X Balloon_tracking/balloon_tracker.py",
+    "bytes": 4843,
+    "lines": 99,
+    "sha256": "bcc3ac2d23dfc435dc84d74e3f81fae2e844fb75a7559b1476183ca7dfa944a4"
+  },
+  {
+    "id": "S13",
+    "path": "X Balloon_tracking/camera.py",
+    "bytes": 2460,
+    "lines": 60,
+    "sha256": "ce3597e5d0241e461997b42ad4ba17a8a590ac6a666ce22984427c7ff678ea79"
+  },
+  {
+    "id": "S14",
+    "path": "app/styles.css",
+    "bytes": 13545,
+    "lines": 186,
+    "sha256": "91cf440bef4dc6a7705658cfedc01cd76135404be3d488b1c433a5008a9cf3ef"
+  },
+  {
+    "id": "S15",
+    "path": "X Balloon_tracking/offset_calculator.py",
+    "bytes": 1326,
+    "lines": 38,
+    "sha256": "936d3c5c38ae265d25e1644a8c2fe217afe1eec524824ed9cc6ca7e6e5407229"
+  },
+  {
+    "id": "S16",
+    "path": "X Balloon_tracking/main_window.py",
+    "bytes": 9264,
+    "lines": 153,
+    "sha256": "c0493a872160f0cf44514899bd5d3263369a7fa11844574c1718443c18516f9e"
+  },
+  {
+    "id": "S17",
+    "path": "X Balloon_tracking/main.py",
+    "bytes": 296,
+    "lines": 17,
+    "sha256": "b63769d9e9cb493ea25d6b160bceb80a0b215b3201f226c27be1c7a4d950a3c1"
+  },
+  {
+    "id": "S18",
+    "path": "X Balloon_tracking/requirements.txt",
+    "bytes": 44,
+    "lines": 3,
+    "sha256": "66c246e61aa2eb712d7277704e8444c4edafe57b6a72ef2384a412f923b6e331"
+  },
+  {
+    "id": "S19",
+    "path": "X Balloon_tracking/ardunio code/balloon_fins/balloon_fins.ino",
+    "bytes": 4214,
+    "lines": 114,
+    "sha256": "b7df8a8dc5f6439c669de6c7e87153acc7a8c56f0116d5da3722dc5e7fc806f7"
+  },
+  {
+    "id": "S20",
+    "path": "X Balloon_tracking/ardunio code/servo_90_test/servo_90_test.ino",
+    "bytes": 515,
+    "lines": 19,
+    "sha256": "e4e91fcbc0f1305c22a1fe1a3c65ef89be012904ad8532e0537ec7bcc4001a8d"
+  },
+  {
+    "id": "S21",
+    "path": "run_fin_lab.py",
+    "bytes": 343,
+    "lines": 12,
+    "sha256": "7a1f817e35462d3e065bbcab30a6b59d6d2d41d6c483f4ae9437f3fadeb59eba"
+  },
+  {
+    "id": "S22",
+    "path": "cad/ACtIVE FIN.step",
+    "bytes": 77516624,
+    "lines": 1470323,
+    "sha256": "9e242614e6591dab8fbf69557cae12fd50125bd0d6f16d4eb4d9a5f2f96ff997"
+  },
+  {
+    "id": "S23",
+    "path": "app/cad-model.js",
+    "bytes": 1669638,
+    "lines": 13,
+    "sha256": "6275edf45a8617255a2928e0fff93e3331af35bc5a78e5ecf4bd52627c2ff44e"
+  }
+]

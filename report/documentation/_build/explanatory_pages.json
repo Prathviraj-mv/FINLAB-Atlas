@@ -1,0 +1,182 @@
+[
+  {
+    "page": 1,
+    "characters": 590,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 1  / Fin Lab  / Detailed project report   / Four-fin assembly, live orientation and balloon tracking  /   / The current ass"
+  },
+  {
+    "page": 2,
+    "characters": 3731,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 2  / Contents  / 1. Project status and scope ........................................................................"
+  },
+  {
+    "page": 3,
+    "characters": 2672,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 3  / 1. Project status and scope  / Fin Lab now has the main software pieces needed to inspect a four-fin assembly, i"
+  },
+  {
+    "page": 4,
+    "characters": 1537,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 4  /   / The most complete way to read the project is as a bench development platform with  / implemented control paths"
+  },
+  {
+    "page": 5,
+    "characters": 1577,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 5  / browser tracker performs its own JavaScript pixel scan and does not call that endpoint. These  / implementations"
+  },
+  {
+    "page": 6,
+    "characters": 2330,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 6  / Location Purpose How it is used  / run_fin_lab.py Convenience launcher Starts the COM7 bridge.  / app/ Browser app"
+  },
+  {
+    "page": 7,
+    "characters": 1752,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 7  / declared schema is AUTOMOTIVE_DESIGN, associated with the AP214 family. These are file- / header facts; the time"
+  },
+  {
+    "page": 8,
+    "characters": 1406,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 8  / therefore not be treated as a measured degree of aerodynamic blade rotation. The source also  / does not provide"
+  },
+  {
+    "page": 9,
+    "characters": 1777,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 9  / Current  / channel  / Signal  / pin  / Firmware's assumed physical fin Pitch coefficient Roll coefficient  / 3 D5 Right "
+  },
+  {
+    "page": 10,
+    "characters": 1840,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 10  /   / Figure 5. Fin names and the confirmed mounting convention used by the current code. The front is the  / opera"
+  },
+  {
+    "page": 11,
+    "characters": 2631,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 11  / filter. Failure to configure the sensor enters a centered halt loop that prints a diagnostic and  / repeatedly "
+  },
+  {
+    "page": 12,
+    "characters": 1827,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 12  / retains the orientation carried forward using angular rate. Roll differences are handled across the  / \u00b1180\u00b0 bo"
+  },
+  {
+    "page": 13,
+    "characters": 1766,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 13  / converted to a whole-degree command and limited to its permitted range. At the current gain, a  / 15\u00b0 pitch err"
+  },
+  {
+    "page": 14,
+    "characters": 3036,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 14  / therefore be read as manual bench output being disabled, rather than a promise that no physical  / servo moveme"
+  },
+  {
+    "page": 15,
+    "characters": 2807,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 15  / Only the bridge should own COM7 during this workflow. The README instructs the operator  / to close Arduino Ser"
+  },
+  {
+    "page": 16,
+    "characters": 1809,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 16  / Local service Access type Purpose  / /bench-info Read Return acknowledgement support and the  / selected port; no"
+  },
+  {
+    "page": 17,
+    "characters": 1562,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 17  / The bridge validates SET channels from 1 to 4 and integer angles from 60 to 120. The echo and  / vision fields "
+  },
+  {
+    "page": 18,
+    "characters": 3310,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 18  / Wiggle tests only the selected channel. It requests the starting command plus 6\u00b0, then minus 6\u00b0,  / then the or"
+  },
+  {
+    "page": 19,
+    "characters": 2554,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 19  / The first acceptable gravity observation establishes the browser\u2019s upright reference. The renderer  / computes "
+  },
+  {
+    "page": 20,
+    "characters": 1519,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 20  / Browser pixel condition Requirement  / Detection size At least 20 qualifying pixels in the analysis frame  /   / Th"
+  },
+  {
+    "page": 21,
+    "characters": 1794,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 21  / error; a target above center gives a positive pitch error. Horizontal field of view is configured as  / 70\u00b0. Th"
+  },
+  {
+    "page": 22,
+    "characters": 1693,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 22  /   / Figure 11. The built-in simulated angle dialog. Its fixed example values use yaw terminology, while the liv"
+  },
+  {
+    "page": 23,
+    "characters": 2570,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 23  / pixels, and selects the largest remaining contour by area. A minimum enclosing circle supplies  / the raw cente"
+  },
+  {
+    "page": 24,
+    "characters": 3315,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 24  / the next frame, optical flow follows those features through a 21-by-21 search window using a  / multiscale imag"
+  },
+  {
+    "page": 25,
+    "characters": 2685,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 25  / character pattern, decodes the frame with OpenCV and rejects frames whose pixel area exceeds  / 1280\u00d7720. The s"
+  },
+  {
+    "page": 26,
+    "characters": 2300,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 26  / Characteristic Current  / active_fin_control  / Alternative balloon_fins servo_90_test  / Host timeout Vision fresh"
+  },
+  {
+    "page": 27,
+    "characters": 2618,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 27  / 4. Select that observed fin in the interface. Check any replacement prompt before accepting an  / overwritten m"
+  },
+  {
+    "page": 28,
+    "characters": 1434,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 28  / Subsystem Parameter Current value  / Bridge Bind address and port 127.0.0.1:8765  / Bridge Default serial port / "
+  },
+  {
+    "page": 29,
+    "characters": 2343,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 29  / Subsystem Parameter Current value  / Desktop Horizontal / vertical FOV 70\u00b0 / 43\u00b0  / Desktop Minimum area / circle"
+  },
+  {
+    "page": 30,
+    "characters": 2637,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 30  / Check Result recorded here Practical limit  / Browser rendering Six screenshot states; no uncaught page  / errors"
+  },
+  {
+    "page": 31,
+    "characters": 2147,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 31  / Open item Why it matters Evidence that would close it  / Servo supply and  / linkage limits  / Software angles do n"
+  },
+  {
+    "page": 32,
+    "characters": 2134,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 32  / Observed symptom Likely checks from the current design  / MPU readout becomes stale Check bridge connection and"
+  },
+  {
+    "page": 33,
+    "characters": 2281,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 33  / mapping, sensor mounting and camera configuration. Then record the requested input, expected  / behavior, obser"
+  },
+  {
+    "page": 34,
+    "characters": 1423,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 34  / Term Meaning in this project  / Neutral The reference servo request, currently 90\u00b0. Physical blade alignment st"
+  },
+  {
+    "page": 35,
+    "characters": 1548,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 35  / Source register  / References identify the local project records reviewed for this report. File names are provi"
+  },
+  {
+    "page": 36,
+    "characters": 1121,
+    "start": "FIN LAB   Project record  / 5 December 2026 Page 36  / Referen / ce  / Project record Coverage  / S17 X Balloon_tracking/main.py Desktop application entry point  / S18 X Ba"
+  }
+]
